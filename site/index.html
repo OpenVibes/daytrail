@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daytrail · Every day leaves a trail.</title>
+<meta name="description" content="Daytrail scans your computers for what got made since the last scan (apps, videos, banners, screenshots, commits), tells you who made it, you or your coding agents, and writes a short story of each day. Self-hosted, open source.">
+<meta name="theme-color" content="#0F0E0C">
+<meta property="og:title" content="Daytrail · Every day leaves a trail.">
+<meta property="og:description" content="See what you and your coding agents made today. A self-hosted progress tracker with a Scan button.">
+<meta property="og:image" content="https://openvibes.github.io/daytrail/assets/shots/today.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Daytrail home"><img src="assets/icon.svg" width="28" height="28" alt=""><span>Daytrail</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#features">Features</a><a href="#screens">Screens</a><a href="#how">How it works</a><a href="#install">Install</a>
+  </nav>
+  <a class="gh" href="https://github.com/OpenVibes/daytrail" aria-label="Daytrail on GitHub">
+    <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+    <span>GitHub</span>
+  </a>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="pill"><span class="dot"></span>Open source · self-hosted · v0.1.0</p>
+      <h1>See what your <span class="swap" id="swap" aria-live="polite">day</span><br>actually made.</h1>
+      <p class="lede">Daytrail scans your computers for what’s new since the last scan: apps, films, banners, screenshots, commits. It tells you who made each one, you or your coding agents, and writes the day up in a short story. <b>Every day leaves a trail.</b></p>
+      <div class="ctas">
+        <a class="btn primary" href="https://github.com/OpenVibes/daytrail/releases/latest/download/Daytrail-android.apk">Get the Android app</a>
+        <a class="btn" href="https://github.com/OpenVibes/daytrail">View on GitHub</a>
+        <a class="btn ghost" href="#install">Install a server →</a>
+      </div>
+    </div>
+
+    <div class="mock" id="mock" aria-label="Live preview of the Daytrail web app">
+      <div class="mock-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mock-title"><img src="assets/icon.svg" width="14" height="14" alt="">Today</span>
+        <button class="mock-scan" id="mockScan" type="button"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M2 8h12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Scan</span></button>
+      </div>
+      <div class="mock-body">
+        <div class="scanline" id="scanline" aria-hidden="true">
+          <span class="dev"><i></i>Studio Mac <em data-n="mac">0</em> files</span>
+          <span class="dev"><i></i>Home Server <em data-n="srv">0</em> files</span>
+        </div>
+        <p class="m-kicker mono">Mon · today</p>
+        <h3 class="m-head" id="mHead">Quiet so far.</h3>
+        <div class="m-tiles">
+          <div><span>Made</span><b data-count="mMade">0</b><small class="up" id="dMade">+0 vs yesterday</small></div>
+          <div><span>Commits</span><b data-count="mCommits">0</b><small class="up" id="dCommits">+0</small></div>
+          <div><span>Agent sessions</span><b data-count="mSessions">0</b><small class="up" id="dSessions">+0</small></div>
+        </div>
+        <div class="m-who">
+          <div class="m-bar" id="mBar"><i class="you"></i><i class="cl"></i><i class="cx"></i><i class="gm"></i></div>
+          <div class="m-legend mono"><span><i class="you"></i>You</span><span><i class="cl"></i>Claude Code</span><span><i class="cx"></i>Codex</span><span><i class="gm"></i>Gemini</span></div>
+        </div>
+        <div class="m-gallery" id="mGallery"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="marquee" aria-label="Works with">
+  <div class="track">
+    <div class="row"><span>Claude Code</span><span>Codex</span><span>Gemini CLI</span><span>Antigravity</span><span>OpenCode</span><span>git</span><span>ffprobe</span><span>Ollama</span><span>macOS</span><span>Linux</span><span>Android</span><span>MCP</span></div>
+    <div class="row" aria-hidden="true"><span>Claude Code</span><span>Codex</span><span>Gemini CLI</span><span>Antigravity</span><span>OpenCode</span><span>git</span><span>ffprobe</span><span>Ollama</span><span>macOS</span><span>Linux</span><span>Android</span><span>MCP</span></div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Numbers">
+  <div><b data-to="0.25" data-dec="2">0</b><span>s</span><p>to rescan 50,000 files when nothing changed, because unchanged files are only stat’ed</p></div>
+  <div><b data-to="5">0</b><p>coding agents it recognises from their own session logs</p></div>
+  <div><b data-to="320">0</b><span>px</span><p>the largest picture that leaves a computer: thumbnails, never your files</p></div>
+  <div><b data-to="0">0</b><p>cloud services, trackers or accounts outside your server</p></div>
+</section>
+
+<section class="features" id="features" aria-label="Features">
+  <p class="kicker mono">What you get</p>
+  <h2>One button. Every computer reports in.</h2>
+  <p class="sub">A small scanner lives on each of your computers. Press Scan on the web or on your phone and each one sends what’s new since last time, in about a second.</p>
+  <div class="cards">
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M3 12h18"/></svg></div><h3>A Scan button that reaches everything</h3><p>Your Mac, your server, your laptop: each scanner long-polls the server, so a press wakes all of them at once. They also scan on their own every few hours.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M10.5 10.5l3 3"/></svg></div><h3>Who made it, you or an agent</h3><p>It reads Claude Code and Codex session logs on each computer, plus commit trailers, so the banner your agent made at 3 am says so.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>A short story of each day</h3><p>A local model on your server writes one headline and a few lines from the facts it was given, and nothing else. No model? A plain summary instead.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></div><h3>Since the last scan</h3><p>Added, changed and removed, per computer and per project, next to how today compares with yesterday and your 7-day average.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="4"/><rect x="10" y="4" width="4" height="4"/><rect x="16" y="4" width="4" height="4"/><rect x="4" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="4" y="16" width="4" height="4"/></svg></div><h3>A year on one heatmap</h3><p>Every day you made something, in five shades of sand. Filter by kind or by who made it, keep a streak, click any day to open it.</p></article>
+    <article class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg></div><h3>Built for agents too</h3><p>An MCP server lets agents read any day and log their own work. A read-only digest feeds other tools, like a post writer.</p></article>
+  </div>
+</section>
+
+<section class="film" aria-label="Launch film" id="film">
+  <p class="kicker mono">One minute</p>
+  <h2>Watch a day leave its trail.</h2>
+  <video controls preload="none" playsinline poster="assets/Daytrail_demo_poster.jpg" width="1920" height="1080">
+    <source src="https://github.com/OpenVibes/daytrail/releases/latest/download/Daytrail_demo.mp4" type="video/mp4">
+  </video>
+</section>
+
+<section class="screens" id="screens" aria-label="Screens">
+  <p class="kicker mono">Screens</p>
+  <h2>Everything you made, already sorted.</h2>
+  <div class="tabs" role="tablist" aria-label="Screenshots">
+    <button role="tab" aria-selected="true" data-shot="today">Today</button>
+    <button role="tab" aria-selected="false" data-shot="calendar">Calendar</button>
+    <button role="tab" aria-selected="false" data-shot="library">Library</button>
+    <button role="tab" aria-selected="false" data-shot="projects">Projects</button>
+    <button role="tab" aria-selected="false" data-shot="agents">Agents</button>
+    <button role="tab" aria-selected="false" data-shot="computers">Computers</button>
+  </div>
+  <figure class="frame">
+    <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">my-server:8940/app</span></div>
+    <img id="shot" src="assets/shots/today.webp" width="1800" height="1125" loading="lazy" alt="The Today page: a one-line headline, a short story per project, stat tiles against yesterday and the 7-day average, the who-made-it bar and a 24-hour activity chart.">
+  </figure>
+  <p class="note">Screenshots come from Daytrail’s built-in demo: made-up projects, computers and files.</p>
+</section>
+
+<section class="how" id="how" aria-label="How it works">
+  <p class="kicker mono">How it works</p>
+  <h2>Your files stay put. Only the trail travels.</h2>
+  <div class="wire">
+    <div class="node"><b>Your computers</b><span>a one-file scanner, Python 3.9+, no dependencies</span></div>
+    <div class="link" aria-hidden="true"><i></i></div>
+    <div class="node accent"><b>Daytrail server</b><span>FastAPI + SQLite, a local model via Ollama</span></div>
+    <div class="link" aria-hidden="true"><i></i></div>
+    <div class="node"><b>You and your agents</b><span>web app, Android app, MCP, digest API</span></div>
+  </div>
+  <div class="facts">
+    <div><h3>What leaves a computer</h3><p>Names, paths, sizes, dates, image and video details, commit subjects, agent session titles and 320 px thumbnails. Never the files themselves.</p></div>
+    <div><h3>Where it goes</h3><p>Only to your own server. It speaks plain HTTP, so keep it on Tailscale or WireGuard and closed to the internet and your LAN.</p></div>
+    <div><h3>Why it’s quick</h3><p>Each scanner remembers what it saw. A rescan stats files, hashes only new or changed ones, and sends just the difference.</p></div>
+  </div>
+</section>
+
+<section class="install" id="install" aria-label="Install">
+  <p class="kicker mono">Install</p>
+  <h2>Three steps, then press Scan.</h2>
+  <ol class="steps">
+    <li><h3>Run the server</h3><p>You need Docker with Compose v2.</p>
+      <div class="code"><pre><code>git clone https://github.com/OpenVibes/daytrail
+cd daytrail/server && docker compose up -d --build</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>Open <code>http://&lt;server&gt;:8940</code> and create the owner account.</p></li>
+    <li><h3>Add a computer</h3><p>Computers → Add a computer prints one line for that machine, with its key filled in:</p>
+      <div class="code"><pre><code>curl -fsS http://&lt;server&gt;:8940/scanner.py -o ~/.local/bin/daytrail-scan
+chmod +x ~/.local/bin/daytrail-scan
+daytrail-scan login http://&lt;server&gt;:8940 --key dtk_…
+daytrail-scan install-service</code></pre><button class="copy" type="button">Copy</button></div>
+      <p>A systemd user unit on Linux, a launchd agent on macOS. No sudo.</p></li>
+    <li><h3>Press Scan</h3><p>The first scan fills the last 30 days from file dates, so the calendar isn’t empty on day one. Want to look first?</p>
+      <div class="code"><pre><code>pip install . && daytrail demo --port 8941</code></pre><button class="copy" type="button">Copy</button></div></li>
+  </ol>
+</section>
+
+<section class="final" aria-label="Get Daytrail">
+  <h2>Stop guessing what you did today.</h2>
+  <div class="ctas">
+    <a class="btn dark" href="#install">Install a server</a>
+    <a class="btn outline" href="https://github.com/OpenVibes/daytrail">Star it on GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="brand"><img src="assets/icon.svg" width="22" height="22" alt=""><span>Daytrail</span></div>
+  <p>MIT licensed. Part of OpenVibes.</p>
+  <p class="small">Claude Code, Codex, Gemini, Antigravity and OpenCode belong to their owners; Daytrail isn’t affiliated with them.</p>
+  <a href="https://github.com/OpenVibes/daytrail">GitHub</a>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

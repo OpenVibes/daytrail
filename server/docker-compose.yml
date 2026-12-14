@@ -1,0 +1,20 @@
+# Daytrail server. Settings go in server/.env (copy .env.example); the file is optional.
+name: daytrail
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: daytrail-api
+    restart: unless-stopped
+    # Host networking lets Daytrail reach Ollama on 127.0.0.1:11434 for the daily story.
+    # It listens on DAYTRAIL_BIND:DAYTRAIL_PORT (0.0.0.0:8940 by default) over plain HTTP. Keep it on a private
+    # network such as Tailscale or WireGuard, and firewall port 8940 from the internet and the LAN.
+    network_mode: host
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - data:/data            # database and thumbnails
+volumes:
+  data:

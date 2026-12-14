@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daytrail: every day leaves a trail</title>
+<meta name="theme-color" content="#0F0E0C">
+<link rel="icon" href="/favicon.png">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0F0E0C; color: #EDE8E0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 14vh 24px 80px; }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo img { width: 52px; height: 52px; border-radius: 12px; }
+  .logo b { font-size: 20px; }
+  h1 { font-size: clamp(36px, 7vw, 60px); letter-spacing: -.035em; line-height: 1.04; margin: 34px 0 14px; font-weight: 680; }
+  h1 em { font-style: normal; color: #E3C08D; }
+  p.lead { color: #C4BEB3; font-size: 19px; max-width: 42ch; margin: 0; }
+  a.btn { display: inline-block; margin-top: 24px; background: #E3C08D; color: #1B150C; font-weight: 700; padding: 11px 20px; border-radius: 5px; text-decoration: none; }
+  ul { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  li { border: 1px solid #2A2723; border-radius: 6px; padding: 14px 16px; background: #171513; color: #C4BEB3; font-size: 14.5px; }
+  li b { display: block; color: #EDE8E0; margin-bottom: 4px; font-size: 15.5px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><img src="/icon-256.png" alt=""><b>Daytrail</b></div>
+  <h1>Every day<br>leaves <em>a trail.</em></h1>
+  <p class="lead">See what you and your coding agents made today, on every computer you own.</p>
+  <a class="btn" href="/app/">Open the app</a>
+  <ul>
+    <li><b>A scanner on each computer</b>Finds the apps, videos, banners, screenshots and git commits that are new since its last look.</li>
+    <li><b>Who made what</b>Reads Claude Code, Codex and Gemini session logs, so each file says which agent wrote it, or that it was you.</li>
+    <li><b>A story of the day</b>Your own local model writes a short story of each day. Calendar, projects, gallery and a feed for posts.</li>
+  </ul>
+</main>
+</body>
+</html>
