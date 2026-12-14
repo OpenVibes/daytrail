@@ -1,0 +1,90 @@
+{
+  "devices": [
+    {
+      "id": 1,
+      "name": "Studio Mac",
+      "os": "mac",
+      "roots": [
+        "~/Desktop"
+      ],
+      "ignore": [],
+      "read_agent_logs": true,
+      "backfill_days": 30,
+      "auto_every_hours": 3.0,
+      "enabled": true,
+      "scanner_version": "demo",
+      "last_seen": "2026-12-14T22:01:45Z",
+      "online": true,
+      "last_scan_id": 61,
+      "last_scan": {
+        "id": 61,
+        "device_id": 1,
+        "device": "Studio Mac",
+        "trigger": "schedule",
+        "started_at": "2026-12-14T22:00:40Z",
+        "finished_at": "2026-12-14T22:00:54Z",
+        "status": "done",
+        "counts": {
+          "seen": 1201,
+          "added": 1,
+          "changed": 0,
+          "removed": 0,
+          "bytes_added": 47000000,
+          "commits": 9,
+          "sessions": 2
+        },
+        "error": null,
+        "baseline": false
+      },
+      "scan_requested_at": null,
+      "scan_wait_until": null,
+      "scanning": false,
+      "key_prefix": "dtk_gNUo",
+      "items": 116,
+      "created_at": "2026-12-14T22:01:40Z"
+    },
+    {
+      "id": 2,
+      "name": "Home Server",
+      "os": "linux",
+      "roots": [
+        "~/Desktop"
+      ],
+      "ignore": [],
+      "read_agent_logs": true,
+      "backfill_days": 30,
+      "auto_every_hours": 3.0,
+      "enabled": true,
+      "scanner_version": "demo",
+      "last_seen": "2026-12-14T22:01:45Z",
+      "online": true,
+      "last_scan_id": 62,
+      "last_scan": {
+        "id": 62,
+        "device_id": 2,
+        "device": "Home Server",
+        "trigger": "schedule",
+        "started_at": "2026-12-14T22:00:40Z",
+        "finished_at": "2026-12-14T22:00:54Z",
+        "status": "done",
+        "counts": {
+          "seen": 1204,
+          "added": 4,
+          "changed": 0,
+          "removed": 0,
+          "bytes_added": 2292000,
+          "commits": 5,
+          "sessions": 1
+        },
+        "error": null,
+        "baseline": false
+      },
+      "scan_requested_at": null,
+      "scan_wait_until": null,
+      "scanning": false,
+      "key_prefix": "dtk_SRRC",
+      "items": 64,
+      "created_at": "2026-12-14T22:01:40Z"
+    }
+  ]
+}

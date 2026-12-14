@@ -1,0 +1,501 @@
+{
+  "day": "2026-12-14",
+  "weekday": "Monday",
+  "is_today": true,
+  "headline": "1 banner and 14 commits",
+  "story": "In Brightloom, Claude Code made banner-37.png. The commit log includes “Draft the handbook chapter on onboarding”.\n\nIn Velvetshoal, Codex made launch-cut-v6.mp4. The commit log includes “Tighten the intro by two seconds”.\n\nThe Inkthistle commit log includes “Fix autosave race”.\n\nCodex worked in Velvetshoal on “Add burned-in captions to the render script”.\n\nCodex logged “Moved Tidewatch exports to parquet”.",
+  "highlights": [
+    "launch-cut-v6.mp4 (0:12)",
+    "banner-37.png",
+    "poster-99.png",
+    "brightloom-handbook-9.pdf"
+  ],
+  "model": "template",
+  "generated_at": "2026-12-14T22:01:40Z",
+  "stale": false,
+  "stats": {
+    "artefacts": 5,
+    "bytes": 49292000,
+    "by_kind": {
+      "document": 1,
+      "image": 3,
+      "video": 1
+    },
+    "by_subkind": {
+      "document.pdf": 1,
+      "image.banner": 1,
+      "image.poster": 1,
+      "image.screenshot": 1,
+      "video.mp4": 1
+    },
+    "by_made_by": {
+      "claude": 4,
+      "codex": 1
+    },
+    "commits": 14,
+    "commits_by": {
+      "claude": 3,
+      "codex": 4,
+      "gemini": 1,
+      "you": 6
+    },
+    "lines_added": 1585,
+    "lines_removed": 711,
+    "files_touched": 27,
+    "sessions": 3,
+    "sessions_by": {
+      "claude": 1,
+      "codex": 2
+    },
+    "projects": 3
+  },
+  "previous": {
+    "day": "2026-12-13",
+    "stats": {
+      "artefacts": 0,
+      "bytes": 0,
+      "by_kind": {},
+      "by_subkind": {},
+      "by_made_by": {},
+      "commits": 0,
+      "commits_by": {},
+      "lines_added": 0,
+      "lines_removed": 0,
+      "files_touched": 0,
+      "sessions": 0,
+      "sessions_by": {},
+      "projects": 0
+    }
+  },
+  "average7": {
+    "artefacts": 4.14,
+    "bytes": 41388000.0,
+    "commits": 6.43,
+    "lines_added": 738.0,
+    "lines_removed": 436.71,
+    "files_touched": 25.86,
+    "sessions": 1.57,
+    "projects": 2.0
+  },
+  "hourly": {
+    "codex": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "claude": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "you": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "gemini": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "projects": [
+    {
+      "id": 2,
+      "name": "Brightloom",
+      "summary": "",
+      "commits": 5,
+      "lines_added": 412,
+      "lines_removed": 359,
+      "files_touched": 10,
+      "artefacts": 4,
+      "devices": [
+        "Home Server"
+      ],
+      "commit_subjects": [
+        "Draft the handbook chapter on onboarding",
+        "Draft the handbook chapter on onboarding",
+        "Add the pricing one-pager",
+        "Draft the handbook chapter on onboarding",
+        "Add the pricing one-pager"
+      ],
+      "thumbs": [
+        {
+          "id": 177,
+          "thumb_url": "/api/v1/items/177/thumb?v=62&exp=1798070400&sig=479b1d855508ba2e734a94564ed0fc52"
+        },
+        {
+          "id": 179,
+          "thumb_url": "/api/v1/items/179/thumb?v=62&exp=1798070400&sig=0ade82c2e9da511695004c95fcd9337a"
+        },
+        {
+          "id": 178,
+          "thumb_url": "/api/v1/items/178/thumb?v=62&exp=1798070400&sig=dcb658e6cd89d9e732f767ee53d59f19"
+        },
+        {
+          "id": 180,
+          "thumb_url": "/api/v1/items/180/thumb?v=62&exp=1798070400&sig=44bba9c5265ed920fc6f19c951490496"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Velvetshoal",
+      "summary": "",
+      "commits": 5,
+      "lines_added": 532,
+      "lines_removed": 212,
+      "files_touched": 14,
+      "artefacts": 1,
+      "devices": [
+        "Studio Mac"
+      ],
+      "commit_subjects": [
+        "Tighten the intro by two seconds",
+        "Tighten the intro by two seconds",
+        "Render presets for 9:16 and 16:9",
+        "Script the 30 s launch cut",
+        "Script the 30 s launch cut"
+      ],
+      "thumbs": [
+        {
+          "id": 176,
+          "thumb_url": "/api/v1/items/176/thumb?v=61&exp=1798070400&sig=2fbc7812d18850439a585c60fc5a2b3b"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Inkthistle",
+      "summary": "",
+      "commits": 4,
+      "lines_added": 641,
+      "lines_removed": 140,
+      "files_touched": 3,
+      "artefacts": 0,
+      "devices": [
+        "Studio Mac"
+      ],
+      "commit_subjects": [
+        "Fix autosave race",
+        "Fix autosave race",
+        "Add the update feed",
+        "Markdown preview in the sidebar"
+      ],
+      "thumbs": []
+    }
+  ],
+  "artefacts": [
+    {
+      "id": 176,
+      "device_id": 1,
+      "device": "Studio Mac",
+      "path": "~/Desktop/Velvetshoal/launch-cut-v6.mp4",
+      "name": "launch-cut-v6.mp4",
+      "project": "Velvetshoal",
+      "kind": "video",
+      "subkind": "mp4",
+      "size": 47000000,
+      "mtime": "2026-12-14T16:48:50Z",
+      "made_at": "2026-12-14T16:48:50Z",
+      "day": "2026-12-14",
+      "meta": {
+        "width": 1920,
+        "height": 1080,
+        "duration": 12.5,
+        "fps": 30,
+        "codec": "h264"
+      },
+      "has_thumb": true,
+      "has_strip": true,
+      "thumb_url": "/api/v1/items/176/thumb?v=61&exp=1798070400&sig=2fbc7812d18850439a585c60fc5a2b3b",
+      "strip_url": "/api/v1/items/176/strip?v=61&exp=1798070400&sig=2fbc7812d18850439a585c60fc5a2b3b",
+      "made_by": "codex",
+      "made_by_evidence": "Codex session co04e121… wrote this file",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 61,
+      "last_scan_id": 61,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+    },
+    {
+      "id": 177,
+      "device_id": 2,
+      "device": "Home Server",
+      "path": "~/Desktop/Brightloom/banner-37.png",
+      "name": "banner-37.png",
+      "project": "Brightloom",
+      "kind": "image",
+      "subkind": "banner",
+      "size": 897000,
+      "mtime": "2026-12-14T11:26:06Z",
+      "made_at": "2026-12-14T11:26:06Z",
+      "day": "2026-12-14",
+      "meta": {
+        "width": 3000,
+        "height": 1000
+      },
+      "has_thumb": true,
+      "has_strip": false,
+      "thumb_url": "/api/v1/items/177/thumb?v=62&exp=1798070400&sig=479b1d855508ba2e734a94564ed0fc52",
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "Claude Code session clbc9f6c… wrote this file",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 62,
+      "last_scan_id": 62,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+    },
+    {
+      "id": 179,
+      "device_id": 2,
+      "device": "Home Server",
+      "path": "~/Desktop/Brightloom/poster-99.png",
+      "name": "poster-99.png",
+      "project": "Brightloom",
+      "kind": "image",
+      "subkind": "poster",
+      "size": 656000,
+      "mtime": "2026-12-14T11:19:48Z",
+      "made_at": "2026-12-14T11:19:48Z",
+      "day": "2026-12-14",
+      "meta": {
+        "width": 1200,
+        "height": 1800
+      },
+      "has_thumb": true,
+      "has_strip": false,
+      "thumb_url": "/api/v1/items/179/thumb?v=62&exp=1798070400&sig=0ade82c2e9da511695004c95fcd9337a",
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "Claude Code session clbc9f6c… wrote this file",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 62,
+      "last_scan_id": 62,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+    },
+    {
+      "id": 178,
+      "device_id": 2,
+      "device": "Home Server",
+      "path": "~/Desktop/Brightloom/screenshot-28.png",
+      "name": "screenshot-28.png",
+      "project": "Brightloom",
+      "kind": "image",
+      "subkind": "screenshot",
+      "size": 121000,
+      "mtime": "2026-12-14T11:11:47Z",
+      "made_at": "2026-12-14T11:11:47Z",
+      "day": "2026-12-14",
+      "meta": {
+        "width": 1920,
+        "height": 1080
+      },
+      "has_thumb": true,
+      "has_strip": false,
+      "thumb_url": "/api/v1/items/178/thumb?v=62&exp=1798070400&sig=dcb658e6cd89d9e732f767ee53d59f19",
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "Claude Code session clbc9f6c… wrote this file",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 62,
+      "last_scan_id": 62,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+    },
+    {
+      "id": 180,
+      "device_id": 2,
+      "device": "Home Server",
+      "path": "~/Desktop/Brightloom/brightloom-handbook-9.pdf",
+      "name": "brightloom-handbook-9.pdf",
+      "project": "Brightloom",
+      "kind": "document",
+      "subkind": "pdf",
+      "size": 618000,
+      "mtime": "2026-12-14T11:04:24Z",
+      "made_at": "2026-12-14T11:04:24Z",
+      "day": "2026-12-14",
+      "meta": {
+        "pages": 11
+      },
+      "has_thumb": true,
+      "has_strip": false,
+      "thumb_url": "/api/v1/items/180/thumb?v=62&exp=1798070400&sig=44bba9c5265ed920fc6f19c951490496",
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "Claude Code session clbc9f6c… wrote this file",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 62,
+      "last_scan_id": 62,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+    }
+  ],
+  "artefacts_total": 5,
+  "sessions": [
+    {
+      "id": 70,
+      "device_id": 1,
+      "device": "Studio Mac",
+      "agent": "codex",
+      "session_key": "co04e12118-demo",
+      "cwd": "~/Desktop/Velvetshoal",
+      "project": "Velvetshoal",
+      "started_at": "2026-12-14T16:25:20Z",
+      "ended_at": "2026-12-14T17:22:48Z",
+      "day": "2026-12-14",
+      "title": "Add burned-in captions to the render script",
+      "prompts": 10,
+      "files_written": [
+        "~/Desktop/Velvetshoal/launch-cut-v6.mp4"
+      ],
+      "tokens": 236000
+    },
+    {
+      "id": 71,
+      "device_id": 1,
+      "device": "Studio Mac",
+      "agent": "codex",
+      "session_key": "coa0a3efa9-demo",
+      "cwd": "~/Desktop/Inkthistle",
+      "project": "Inkthistle",
+      "started_at": "2026-12-14T16:20:12Z",
+      "ended_at": "2026-12-14T16:59:14Z",
+      "day": "2026-12-14",
+      "title": "Track down the autosave race condition",
+      "prompts": 12,
+      "files_written": [],
+      "tokens": 49000
+    },
+    {
+      "id": 72,
+      "device_id": 2,
+      "device": "Home Server",
+      "agent": "claude",
+      "session_key": "clbc9f6c6b-demo",
+      "cwd": "~/Desktop/Brightloom",
+      "project": "Brightloom",
+      "started_at": "2026-12-14T10:46:30Z",
+      "ended_at": "2026-12-14T11:18:29Z",
+      "day": "2026-12-14",
+      "title": "Build the one-pager PDF",
+      "prompts": 18,
+      "files_written": [
+        "~/Desktop/Brightloom/banner-37.png",
+        "~/Desktop/Brightloom/screenshot-28.png",
+        "~/Desktop/Brightloom/poster-99.png",
+        "~/Desktop/Brightloom/brightloom-handbook-9.pdf"
+      ],
+      "tokens": 274000
+    }
+  ],
+  "entries": [
+    {
+      "id": 3,
+      "day": "2026-12-14",
+      "at": "2026-12-14T21:01:40Z",
+      "title": "Moved Tidewatch exports to parquet",
+      "details": "Nightly job now writes one file per station.",
+      "project": "Tidewatch",
+      "paths": [],
+      "by": "codex"
+    }
+  ]
+}

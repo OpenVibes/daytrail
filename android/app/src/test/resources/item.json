@@ -1,0 +1,57 @@
+{
+  "item": {
+    "id": 176,
+    "device_id": 1,
+    "device": "Studio Mac",
+    "path": "~/Desktop/Velvetshoal/launch-cut-v6.mp4",
+    "name": "launch-cut-v6.mp4",
+    "project": "Velvetshoal",
+    "kind": "video",
+    "subkind": "mp4",
+    "size": 47000000,
+    "mtime": "2026-12-14T16:48:50Z",
+    "made_at": "2026-12-14T16:48:50Z",
+    "day": "2026-12-14",
+    "meta": {
+      "width": 1920,
+      "height": 1080,
+      "duration": 12.5,
+      "fps": 30,
+      "codec": "h264"
+    },
+    "has_thumb": true,
+    "has_strip": true,
+    "thumb_url": "/api/v1/items/176/thumb?v=61&exp=1798070400&sig=2fbc7812d18850439a585c60fc5a2b3b",
+    "strip_url": "/api/v1/items/176/strip?v=61&exp=1798070400&sig=2fbc7812d18850439a585c60fc5a2b3b",
+    "made_by": "codex",
+    "made_by_evidence": "Codex session co04e121… wrote this file",
+    "caption": null,
+    "copies": 0,
+    "first_scan_id": 61,
+    "last_scan_id": 61,
+    "removed": false,
+    "hidden": false,
+    "baseline": false,
+    "session": {
+      "id": 70,
+      "device_id": 1,
+      "device": "Studio Mac",
+      "agent": "codex",
+      "session_key": "co04e12118-demo",
+      "cwd": "~/Desktop/Velvetshoal",
+      "project": "Velvetshoal",
+      "started_at": "2026-12-14T16:25:20Z",
+      "ended_at": "2026-12-14T17:22:48Z",
+      "day": "2026-12-14",
+      "title": "Add burned-in captions to the render script",
+      "prompts": 10,
+      "files_written": [
+        "~/Desktop/Velvetshoal/launch-cut-v6.mp4"
+      ],
+      "tokens": 236000
+    },
+    "first_seen": "2026-12-14T22:00:40Z",
+    "last_seen": "2026-12-14T22:00:54Z",
+    "copy_paths": []
+  }
+}

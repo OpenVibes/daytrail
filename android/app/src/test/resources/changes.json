@@ -1,0 +1,257 @@
+{
+  "totals": {
+    "added": 5,
+    "changed": 0,
+    "removed": 0
+  },
+  "previous_totals": {
+    "added": 7,
+    "changed": 1,
+    "removed": 0
+  },
+  "devices": [
+    {
+      "device_id": 1,
+      "device": "Studio Mac",
+      "scan": {
+        "id": 61,
+        "device_id": 1,
+        "device": "Studio Mac",
+        "trigger": "schedule",
+        "started_at": "2026-12-14T22:00:40Z",
+        "finished_at": "2026-12-14T22:00:54Z",
+        "status": "done",
+        "counts": {
+          "seen": 1201,
+          "added": 1,
+          "changed": 0,
+          "removed": 0,
+          "bytes_added": 47000000,
+          "commits": 9,
+          "sessions": 2
+        },
+        "error": null,
+        "baseline": false
+      },
+      "totals": {
+        "added": 1,
+        "changed": 0,
+        "removed": 0
+      },
+      "previous_totals": {
+        "added": 5,
+        "changed": 0,
+        "removed": 0
+      },
+      "projects": [
+        {
+          "project": "Velvetshoal",
+          "added": [
+            {
+              "id": 176,
+              "device_id": 1,
+              "device": "Studio Mac",
+              "path": "~/Desktop/Velvetshoal/launch-cut-v6.mp4",
+              "name": "launch-cut-v6.mp4",
+              "project": "Velvetshoal",
+              "kind": "video",
+              "subkind": "mp4",
+              "size": 47000000,
+              "mtime": "2026-12-14T16:48:50Z",
+              "made_at": "2026-12-14T16:48:50Z",
+              "day": "2026-12-14",
+              "meta": {
+                "width": 1920,
+                "height": 1080,
+                "duration": 12.5,
+                "fps": 30,
+                "codec": "h264"
+              },
+              "has_thumb": true,
+              "has_strip": true,
+              "thumb_url": "/api/v1/items/176/thumb?v=61&exp=1798070400&sig=2fbc7812d18850439a585c60fc5a2b3b",
+              "strip_url": "/api/v1/items/176/strip?v=61&exp=1798070400&sig=2fbc7812d18850439a585c60fc5a2b3b",
+              "made_by": "codex",
+              "made_by_evidence": "Codex session co04e121… wrote this file",
+              "caption": null,
+              "copies": 0,
+              "first_scan_id": 61,
+              "last_scan_id": 61,
+              "removed": false,
+              "hidden": false,
+              "baseline": false
+            }
+          ],
+          "changed": [],
+          "removed": []
+        }
+      ]
+    },
+    {
+      "device_id": 2,
+      "device": "Home Server",
+      "scan": {
+        "id": 62,
+        "device_id": 2,
+        "device": "Home Server",
+        "trigger": "schedule",
+        "started_at": "2026-12-14T22:00:40Z",
+        "finished_at": "2026-12-14T22:00:54Z",
+        "status": "done",
+        "counts": {
+          "seen": 1204,
+          "added": 4,
+          "changed": 0,
+          "removed": 0,
+          "bytes_added": 2292000,
+          "commits": 5,
+          "sessions": 1
+        },
+        "error": null,
+        "baseline": false
+      },
+      "totals": {
+        "added": 4,
+        "changed": 0,
+        "removed": 0
+      },
+      "previous_totals": {
+        "added": 2,
+        "changed": 1,
+        "removed": 0
+      },
+      "projects": [
+        {
+          "project": "Brightloom",
+          "added": [
+            {
+              "id": 177,
+              "device_id": 2,
+              "device": "Home Server",
+              "path": "~/Desktop/Brightloom/banner-37.png",
+              "name": "banner-37.png",
+              "project": "Brightloom",
+              "kind": "image",
+              "subkind": "banner",
+              "size": 897000,
+              "mtime": "2026-12-14T11:26:06Z",
+              "made_at": "2026-12-14T11:26:06Z",
+              "day": "2026-12-14",
+              "meta": {
+                "width": 3000,
+                "height": 1000
+              },
+              "has_thumb": true,
+              "has_strip": false,
+              "thumb_url": "/api/v1/items/177/thumb?v=62&exp=1798070400&sig=479b1d855508ba2e734a94564ed0fc52",
+              "strip_url": null,
+              "made_by": "claude",
+              "made_by_evidence": "Claude Code session clbc9f6c… wrote this file",
+              "caption": null,
+              "copies": 0,
+              "first_scan_id": 62,
+              "last_scan_id": 62,
+              "removed": false,
+              "hidden": false,
+              "baseline": false
+            },
+            {
+              "id": 179,
+              "device_id": 2,
+              "device": "Home Server",
+              "path": "~/Desktop/Brightloom/poster-99.png",
+              "name": "poster-99.png",
+              "project": "Brightloom",
+              "kind": "image",
+              "subkind": "poster",
+              "size": 656000,
+              "mtime": "2026-12-14T11:19:48Z",
+              "made_at": "2026-12-14T11:19:48Z",
+              "day": "2026-12-14",
+              "meta": {
+                "width": 1200,
+                "height": 1800
+              },
+              "has_thumb": true,
+              "has_strip": false,
+              "thumb_url": "/api/v1/items/179/thumb?v=62&exp=1798070400&sig=0ade82c2e9da511695004c95fcd9337a",
+              "strip_url": null,
+              "made_by": "claude",
+              "made_by_evidence": "Claude Code session clbc9f6c… wrote this file",
+              "caption": null,
+              "copies": 0,
+              "first_scan_id": 62,
+              "last_scan_id": 62,
+              "removed": false,
+              "hidden": false,
+              "baseline": false
+            },
+            {
+              "id": 178,
+              "device_id": 2,
+              "device": "Home Server",
+              "path": "~/Desktop/Brightloom/screenshot-28.png",
+              "name": "screenshot-28.png",
+              "project": "Brightloom",
+              "kind": "image",
+              "subkind": "screenshot",
+              "size": 121000,
+              "mtime": "2026-12-14T11:11:47Z",
+              "made_at": "2026-12-14T11:11:47Z",
+              "day": "2026-12-14",
+              "meta": {
+                "width": 1920,
+                "height": 1080
+              },
+              "has_thumb": true,
+              "has_strip": false,
+              "thumb_url": "/api/v1/items/178/thumb?v=62&exp=1798070400&sig=dcb658e6cd89d9e732f767ee53d59f19",
+              "strip_url": null,
+              "made_by": "claude",
+              "made_by_evidence": "Claude Code session clbc9f6c… wrote this file",
+              "caption": null,
+              "copies": 0,
+              "first_scan_id": 62,
+              "last_scan_id": 62,
+              "removed": false,
+              "hidden": false,
+              "baseline": false
+            },
+            {
+              "id": 180,
+              "device_id": 2,
+              "device": "Home Server",
+              "path": "~/Desktop/Brightloom/brightloom-handbook-9.pdf",
+              "name": "brightloom-handbook-9.pdf",
+              "project": "Brightloom",
+              "kind": "document",
+              "subkind": "pdf",
+              "size": 618000,
+              "mtime": "2026-12-14T11:04:24Z",
+              "made_at": "2026-12-14T11:04:24Z",
+              "day": "2026-12-14",
+              "meta": {
+                "pages": 11
+              },
+              "has_thumb": true,
+              "has_strip": false,
+              "thumb_url": "/api/v1/items/180/thumb?v=62&exp=1798070400&sig=44bba9c5265ed920fc6f19c951490496",
+              "strip_url": null,
+              "made_by": "claude",
+              "made_by_evidence": "Claude Code session clbc9f6c… wrote this file",
+              "caption": null,
+              "copies": 0,
+              "first_scan_id": 62,
+              "last_scan_id": 62,
+              "removed": false,
+              "hidden": false,
+              "baseline": false
+            }
+          ],
+          "changed": [],
+          "removed": []
+        }
+      ]
+    }
+  ]
+}

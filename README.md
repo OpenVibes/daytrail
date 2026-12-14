@@ -177,6 +177,16 @@ python3 -m venv .venv && .venv/bin/pip install -e '.[test]' && .venv/bin/python 
 
 The web app is plain ES modules with no build step.
 
+The Android app needs JDK 21 and the Android SDK (platform 35). `android/build.sh test|debug|release` runs the unit tests or writes `android/dist/Daytrail-<version>.apk`; a release build needs your own key in `android/keystore/` (see `app/build.gradle.kts`). With `daytrail demo --port 8942` running, `DAYTRAIL_TEST_DEMO=1 ./build.sh test` also runs the app's client against the demo. Debug builds open any screen from the command line:
+
+```sh
+adb shell am start -n com.openvibes.daytrail/.MainActivity \
+  --es test_server http://10.0.2.2:8942 --es test_email demo@example.com \
+  --es test_password demo-password-1 --es test_open today
+```
+
+`test_open` also takes `day:<YYYY-MM-DD>`, `calendar`, `library`, `item:<id>`, `agents`, `projects`, `project:<id>`, `computers`, `settings` and `scan`.
+
 ```
 daytrail_server/   FastAPI app, scanner.py, story writer, MCP tools, demo
 daytrail_server/web/app/   web app      web/landing/   small landing page

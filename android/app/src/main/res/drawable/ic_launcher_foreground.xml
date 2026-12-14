@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Daytrail adaptive icon foreground. Background colour: #0F0E0C -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#38E3C08D" android:pathData="M30.24,68.52H35.52Q37.50,68.52 37.50,70.50V75.78Q37.50,77.76 35.52,77.76H30.24Q28.26,77.76 28.26,75.78V70.50Q28.26,68.52 30.24,68.52Z"/>
+    <path android:fillColor="#6BE3C08D" android:pathData="M39.48,59.28H44.76Q46.74,59.28 46.74,61.26V66.54Q46.74,68.52 44.76,68.52H39.48Q37.50,68.52 37.50,66.54V61.26Q37.50,59.28 39.48,59.28Z"/>
+    <path android:fillColor="#A3E3C08D" android:pathData="M48.72,50.04H54.00Q55.98,50.04 55.98,52.02V57.30Q55.98,59.28 54.00,59.28H48.72Q46.74,59.28 46.74,57.30V52.02Q46.74,50.04 48.72,50.04Z"/>
+    <path android:fillColor="#DBE3C08D" android:pathData="M57.96,40.80H63.24Q65.22,40.80 65.22,42.78V48.06Q65.22,50.04 63.24,50.04H57.96Q55.98,50.04 55.98,48.06V42.78Q55.98,40.80 57.96,40.80Z"/>
+    <path android:fillColor="#FFE3C08D" android:pathData="M66.54,34.86a6.60,6.60 0 1,0 13.20,0a6.60,6.60 0 1,0 -13.20,0Z"/>
+</vector>
