@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://openvibes.github.io/daytrail/"><b>Website</b></a> ·
+  <a href="https://daytrail.servewell.site/"><b>Website</b></a> ·
   <a href="https://github.com/OpenVibes/daytrail/releases/latest">Download</a> ·
   <a href="https://github.com/OpenVibes/daytrail/releases/latest/download/Daytrail_demo.mp4">Watch the film</a> ·
   <a href="#run-it">Run it</a> ·
