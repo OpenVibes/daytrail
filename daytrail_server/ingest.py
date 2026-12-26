@@ -7,6 +7,7 @@ import binascii
 import time
 from typing import Any
 
+from . import timewords
 from .db import Actor, Conflict, Forbidden, Invalid, NotFound, iso, jdump, jload
 
 KINDS = ("video", "image", "app", "document", "audio", "model", "3d", "archive", "data")
@@ -46,11 +47,13 @@ class IngestMixin:
         dev = self.db.one("SELECT name FROM devices WHERE id=?", (s["device_id"],))
         return {"id": s["id"], "device_id": s["device_id"], "device": dev["name"] if dev else "",
                 "trigger": s["trigger"], "started_at": iso(s["started_at"]), "finished_at": iso(s["finished_at"]),
-                "status": s["status"], "counts": counts, "error": s["error"], "baseline": bool(s["baseline"])}
+                "status": s["status"], "counts": counts, "error": s["error"], "baseline": bool(s["baseline"]),
+                "created_at": iso(s["started_at"]), "updated_at": iso(s["finished_at"] or s["started_at"])}
 
-    def scans(self, device: int | None = None, limit: int = 30) -> list[dict[str, Any]]:
-        rows = self.db.q("SELECT * FROM scans WHERE (? IS NULL OR device_id=?) ORDER BY id DESC LIMIT ?",
-                         (device, device, max(1, min(200, limit))))
+    def scans(self, device: int | None = None, limit: int = 30, frm: str = "", to: str = "", by: str = "") -> list[dict[str, Any]]:
+        where, args = timewords.within(frm, to, by, self.tz, "started_at", "COALESCE(finished_at, started_at)")
+        rows = self.db.q(f"SELECT * FROM scans WHERE {' AND '.join(['(? IS NULL OR device_id=?)', *where])} ORDER BY id DESC LIMIT ?",
+                         (device, device, *args, max(1, min(200, limit))))
         return [self.scan_out(r) for r in rows]  # type: ignore[misc]
 
     def scan(self, scan_id: int) -> dict[str, Any]:
@@ -254,9 +257,9 @@ class IngestMixin:
                 pd.add((p_old, row["day"]))  # type: ignore[arg-type]
         self.db.x(
             "UPDATE items SET name=?, project=?, kind=?, subkind=?, size=?, mtime=?, made_at=?, day=?, fingerprint=?, meta=?, "
-            "made_by=?, made_by_evidence=?, session_key=?, last_scan_id=?, removed_at=NULL, baseline=? WHERE id=?",
+            "made_by=?, made_by_evidence=?, session_key=?, last_scan_id=?, removed_at=NULL, baseline=?, updated_at=? WHERE id=?",
             (str(it.get("name") or row["name"])[:300], project, kind, str(it.get("subkind") or "")[:40], size, mtime,
-             made_at, day, fp, meta, made_by, ev, it.get("session_key"), scan_id, baseline, iid))
+             made_at, day, fp, meta, made_by, ev, it.get("session_key"), scan_id, baseline, tick, iid))
         self._after_thumbs(iid, thumb, strip, replace=True)
         if not baseline:
             kind_change = "added" if reappeared else "changed"
@@ -285,7 +288,7 @@ class IngestMixin:
         row = self.db.one("SELECT * FROM items WHERE device_id=? AND path=? AND removed_at IS NULL", (device_id, path))
         if not row:
             return
-        self.db.x("UPDATE items SET removed_at=?, last_scan_id=? WHERE id=?", (tick, scan_id, row["id"]))
+        self.db.x("UPDATE items SET removed_at=?, last_scan_id=?, updated_at=? WHERE id=?", (tick, scan_id, tick, row["id"]))
         if not row["baseline"]:
             self.db.x("INSERT INTO changes(scan_id,item_id,type,at) VALUES(?,?,?,?)", (scan_id, row["id"], "removed", tick))
             counts["removed"] += 1

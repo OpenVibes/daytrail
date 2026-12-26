@@ -23,9 +23,12 @@ from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from .db import Actor, Forbidden, TrailError
+from .timewords import BadTime
 from .trail import Trail
 
-From = Annotated[str, Field(alias="from", description="first day, YYYY-MM-DD")]
+From = Annotated[str, Field(
+    alias="from", description="a date, a date-time, or words such as today, yesterday, last 7 days, last 24 hours, last month")]
+By = Annotated[str, Field(description="created or updated; leave it out to go by the day")]
 
 
 def rename_from(fn):  # type: ignore[no-untyped-def]
@@ -44,6 +47,8 @@ def rename_from(fn):  # type: ignore[no-untyped-def]
 INSTRUCTIONS = """Daytrail is the user's own record of what they made each day on their computers (a Mac and a Linux
 server): apps (APK, DMG), videos, banners, screenshots, documents, git commits, and the coding-agent sessions
 (Claude Code, Codex, Gemini, OpenCode) that made them. Days are local dates YYYY-MM-DD; `today` and `yesterday` work too.
+To see what happened, call `changes` with a time range such as `yesterday` or `last 7 days`. It covers edits in Daytrail
+itself (work log, captions, computers, settings); for what was made on the computers use `get_day` or `list_artifacts`.
 
 - Start with `today` or `get_day` for the story, stats, projects and artefacts of a day, `calendar` for a range.
 - `since_last_scan` shows what appeared or changed on each computer since its previous scan; `request_scan` asks
@@ -102,22 +107,28 @@ class Tools:
     def since_last_scan(self, c: Caller, device: str = "") -> dict[str, Any]:
         return self.trail.changes("last", device or None, c.base)
 
+    def changes(self, c: Caller, frm: str = "", to: str = "", kinds: Any = None, actor: str = "", limit: int = 50,
+                cursor: str = "") -> dict[str, Any]:
+        return self.trail.changelog.list(frm, to, kinds, actor, limit, cursor)
+
     def list_artifacts(self, c: Caller, kind: str = "", subkind: str = "", day: str = "", frm: str = "", to: str = "",
-                       project: str = "", made_by: str = "", q: str = "", limit: int = 30) -> dict[str, Any]:
-        r = self.trail.list_items(kind, subkind, None, project or None, made_by, day, frm, to, q, limit=limit, base=c.base)
+                       project: str = "", made_by: str = "", q: str = "", limit: int = 30, by: str = "") -> dict[str, Any]:
+        r = self.trail.list_items(kind, subkind, None, project or None, made_by, day, frm, to, q, limit=limit, base=c.base, by=by)
         return {"items": r["items"], "next_cursor": r["next_cursor"], "total": r["total"]}
 
     def get_artifact(self, c: Caller, id: int) -> dict[str, Any]:
         return {"item": self.trail.item_detail(id, c.base)}
 
-    def list_projects(self, c: Caller) -> dict[str, Any]:
-        return {"projects": self.trail.projects()}
+    def list_projects(self, c: Caller, frm: str = "", to: str = "", by: str = "") -> dict[str, Any]:
+        return {"projects": self.trail.projects("", frm, to, by)}
 
     def get_project(self, c: Caller, name: str, days: int = 30) -> dict[str, Any]:
         return self.trail.project_detail(name, days, c.base)
 
-    def agent_sessions(self, c: Caller, day: str = "today") -> dict[str, Any]:
-        return {"sessions": self.trail.sessions(day=day)}
+    def agent_sessions(self, c: Caller, day: str = "today", frm: str = "", to: str = "", by: str = "") -> dict[str, Any]:
+        if (frm or to) and day == "today":                  # a range instead of the day that is meant when nothing is said
+            day = ""
+        return {"sessions": self.trail.sessions(day=day, frm=frm, to=to, by=by)}
 
     def scan_status(self, c: Caller) -> dict[str, Any]:
         return self.trail.scan_status()
@@ -181,6 +192,8 @@ def _build(tools: Tools, scope_name: str) -> FastMCP:
             return json.dumps(res, ensure_ascii=False, default=str)
         except TrailError as e:
             raise ToolError(e.detail) from e
+        except BadTime as e:
+            raise ToolError(str(e)) from e
 
     @mcp.tool(description="Today's page: headline, story, stats vs yesterday, projects with summaries, artefacts, sessions, work log.")
     async def today() -> str:
@@ -195,33 +208,46 @@ def _build(tools: Tools, scope_name: str) -> FastMCP:
     async def calendar(from_: From = "", to: str = "") -> str:
         return await call(tools.calendar, from_, to)
 
+    @mcp.tool(description="What was done in Daytrail itself, newest first: work-log entries, captions, hidden files, computers, "
+                          "settings. from/to = a time range (`yesterday` alone is that whole day); kinds = e.g. entry, "
+                          "entry.deleted, device; actor = me, agent, app or a name; pass next_cursor back as cursor. "
+                          "What was made on the computers is in get_day, list_artifacts and since_last_scan.")
+    @rename_from
+    async def changes(from_: From = "", to: str = "", kinds: list[str] | str | None = None, actor: str = "", limit: int = 50,
+                      cursor: str = "") -> str:
+        return await call(tools.changes, from_, to, kinds, actor, limit, cursor)
+
     @mcp.tool(description="What was added, changed or removed since each computer's previous scan, grouped by project. device = name or id.")
     async def since_last_scan(device: str = "") -> str:
         return await call(tools.since_last_scan, device)
 
     @mcp.tool(description="Find artefacts (files): kind video|image|app|document|audio|model|3d|archive|data, subkind (screenshot, banner, "
                           "social, poster, icon, photo, apk, dmg, …), day or from/to, project, made_by "
-                          "(you|claude|codex|gemini|agy|opencode|unknown), q (name/path/caption).")
+                          "(you|claude|codex|gemini|agy|opencode|unknown), q (name/path/caption). by = created (first seen by a "
+                          "scan) or updated instead of the day it was made.")
     @rename_from
     async def list_artifacts(kind: str = "", subkind: str = "", day: str = "", from_: From = "", to: str = "",
-                             project: str = "", made_by: str = "", q: str = "", limit: int = 30) -> str:
-        return await call(tools.list_artifacts, kind, subkind, day, from_, to, project, made_by, q, limit)
+                             project: str = "", made_by: str = "", q: str = "", limit: int = 30, by: By = "") -> str:
+        return await call(tools.list_artifacts, kind, subkind, day, from_, to, project, made_by, q, limit, by)
 
     @mcp.tool(description="One artefact in full: metadata, path and computer, who made it and the session that did, copies, first/last seen.")
     async def get_artifact(id: int) -> str:
         return await call(tools.get_artifact, id)
 
-    @mcp.tool(description="All projects with last activity, totals, 30-day sparkline.")
-    async def list_projects() -> str:
-        return await call(tools.list_projects)
+    @mcp.tool(description="All projects with last activity, totals, 30-day sparkline. from/to: first seen in that time, "
+                          "with by=updated last active in it.")
+    @rename_from
+    async def list_projects(from_: From = "", to: str = "", by: By = "") -> str:
+        return await call(tools.list_projects, from_, to, by)
 
     @mcp.tool(description="One project by name: its active days with summaries, recent commits, artefacts and agent sessions.")
     async def get_project(name: str, days: int = 30) -> str:
         return await call(tools.get_project, name, days)
 
-    @mcp.tool(description="Coding-agent sessions (agent, project, title, prompts, files written) of a day.")
-    async def agent_sessions(day: str = "today") -> str:
-        return await call(tools.agent_sessions, day)
+    @mcp.tool(description="Coding-agent sessions (agent, project, title, prompts, files written) of a day, or of a time range.")
+    @rename_from
+    async def agent_sessions(day: str = "today", from_: From = "", to: str = "", by: By = "") -> str:
+        return await call(tools.agent_sessions, day, from_, to, by)
 
     @mcp.tool(description="Whether each computer is online and scanning, and when it last scanned.")
     async def scan_status() -> str:

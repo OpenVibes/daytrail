@@ -26,6 +26,7 @@ from .routes import router as api_router
 from .routes_auth import router as auth_router
 from .routes_device import router as device_router
 from .story import DayWriter
+from .timewords import BadTime
 from .trail import Trail
 
 WEB = Path(__file__).parent / "web"
@@ -56,13 +57,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     settings.data.mkdir(parents=True, exist_ok=True)
     db = DB(settings.data / "daytrail.sqlite")
-    bus = Bus()
+    bus = Bus(db.after)
     trail = Trail(db, settings, bus)
     writer = DayWriter(trail)
 
     @asynccontextmanager
     async def lifespan(a: FastAPI) -> AsyncIterator[None]:
         bus.bind(asyncio.get_running_loop())
+        trail.notifier.start()
         tasks: list[asyncio.Task] = []
         if settings.run_background:
             async def presence() -> None:
@@ -85,6 +87,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         for t in tasks:
             with suppress(asyncio.CancelledError):
                 await t
+        await asyncio.to_thread(trail.notifier.stop)
 
     app = FastAPI(title="Daytrail", version=__version__, docs_url="/api/docs", redoc_url=None,
                   openapi_url="/api/openapi.json", lifespan=lifespan)
@@ -103,6 +106,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.exception_handler(TrailError)
     async def _err(_: Request, e: TrailError) -> JSONResponse:
         return JSONResponse({"detail": e.detail}, status_code=e.status)
+
+    @app.exception_handler(BadTime)
+    async def _bad_time(_: Request, e: BadTime) -> JSONResponse:
+        return JSONResponse({"detail": str(e)}, status_code=400)
 
     @app.exception_handler(RequestValidationError)
     async def _invalid(_: Request, e: RequestValidationError) -> JSONResponse:

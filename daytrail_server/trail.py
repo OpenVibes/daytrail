@@ -15,10 +15,12 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from . import changes, timewords
 from .bus import Bus
 from .config import Settings
 from .db import (DB, Actor, Conflict, Invalid, NotFound, SYSTEM, TrailError, iso, jdump, jload)
 from .ingest import IngestMixin, ONLINE_SECONDS, SCAN_WAIT_SECONDS
+from .notify import Notifier
 from .views import ViewsMixin
 
 AGENTS = ("you", "claude", "codex", "gemini", "agy", "opencode")
@@ -43,6 +45,8 @@ class Trail(IngestMixin, ViewsMixin):
             db.set_meta("secret", secret)
         self._secret = secret.encode()
         self._online: set[int] = set()
+        self.changelog = changes.Changes(db, self.tz)
+        self.notifier = Notifier("daytrail", db.path, settings.notify_url, settings.notify_key, settings.tz)
         self.on_stale = lambda: None        # set by the day writer: wake up, there is work
 
     # ------------------------------------------------------------------ time
@@ -64,6 +68,33 @@ class Trail(IngestMixin, ViewsMixin):
         except ValueError:
             raise Invalid("Days look like 2026-12-14 (or today / yesterday).") from None
         return d
+
+    def _is_day(self, text: str | None) -> bool:
+        try:
+            self.resolve_day(text or "")
+            return True
+        except Invalid:
+            return False
+
+    def _midnight(self, t: float | None) -> bool:
+        return t is None or datetime.fromtimestamp(t, self.tz).strftime("%H%M%S") == "000000"
+
+    def day_ends(self, frm: str | None, to: str | None) -> tuple[str, str]:
+        """`from` and `to` as days, empty where not given. Days, `today` and `yesterday` mean what they always did here:
+        from that day on. Other words (`last 7 days`, `last month`) and times come from docs/CHANGES.md."""
+        if self._is_day(frm) and self._is_day(to):
+            return frm or "", to or ""
+        a, b = timewords.span(frm, to, self.tz)
+        return self.day_of(a) if a is not None else "", self.day_of(b - 1) if b is not None else ""
+
+    def within(self, frm: str | None, to: str | None, by: str | None, day: str, created: str, updated: str) -> tuple[list[str], list[Any]]:
+        """A time range as SQL. Whole days go by the `day` column as before; `by` or a time of day by the moments."""
+        if not by:
+            a, b = self.day_ends(frm, to)
+            if self._is_day(frm) and self._is_day(to) or all(self._midnight(t) for t in timewords.span(frm, to, self.tz)):
+                return ([f"{day}{sign}?" for sign, d in ((">=", a), ("<=", b)) if d],
+                        [self.resolve_day(d) for d in (a, b) if d])
+        return timewords.within(frm, to, by, self.tz, created, updated)
 
     @staticmethod
     def shift(day: str, n: int) -> str:
@@ -106,25 +137,40 @@ class Trail(IngestMixin, ViewsMixin):
             o["model"] = model.strip()[:80]
         if vision_model is not None:
             o["vision_model"] = vision_model.strip()[:80]
-        self.db.set_meta("settings", o)
-        self.log(a, "settings.update", "settings", {k: v for k, v in o.items()})
-        self.db.x("UPDATE days SET stale=1 WHERE day=?", (self.today(),))
+        with self.db.tx():
+            self.db.set_meta("settings", o)
+            self.log(a, "settings.update", "settings", {k: v for k, v in o.items()}, title="Settings")
+            self.db.x("UPDATE days SET stale=1 WHERE day=?", (self.today(),))
         self.on_stale()
         return self.cfg()
 
     # ------------------------------------------------------------------ activity log, undo
 
     def log(self, a: Actor, action: str, target: str, detail: dict[str, Any] | None = None,
-            undo: dict[str, Any] | None = None) -> int:
-        aid = self.db.x("INSERT INTO activity(t,who,via,action,target,detail,undo) VALUES(?,?,?,?,?,?,?)",
-                        (time.time(), a.who[:80], a.via, action, target[:200], jdump(detail or {}),
-                         jdump(undo) if undo else None)).lastrowid
+            undo: dict[str, Any] | None = None, *, title: str | None = None, object: str | None = None,
+            day: str | None = None) -> int:
+        """Every change passes here, in the transaction that makes it: a line in the log, and an alert when they are
+        switched on (not for a request to scan: nothing has changed yet)."""
+        with self.db.tx():
+            aid = self.db.x("INSERT INTO activity(t,who,via,action,target,detail,undo,title,object) VALUES(?,?,?,?,?,?,?,?,?)",
+                            (time.time(), a.who[:80], a.via, action, target[:200], jdump(detail or {}),
+                             jdump(undo) if undo else None, title, object)).lastrowid
+            if self.notifier.enabled and action != "scan.request":
+                self._alert(aid, day)
         self.bus.publish({"type": "activity", "id": aid, "action": action})
         return aid
 
-    def activity(self, limit: int = 60, before: int | None = None) -> list[dict[str, Any]]:
-        rows = self.db.q("SELECT * FROM activity WHERE (? IS NULL OR id<?) ORDER BY id DESC LIMIT ?",
-                         (before, before, max(1, min(200, limit))))
+    def _alert(self, aid: int, day: str | None) -> None:
+        said = self.changelog.out(self.db.one("SELECT * FROM activity WHERE id=?", (aid,)) or {})
+        self.notifier.enqueue(self.db.conn(), kind=said["kind"], object=said["object"], summary=f"{said['title']}: {said['summary']}",
+                              actor=said["actor"], needs="info", priority="low", at=said["at"],
+                              fetch=changes.fetch(said["kind"], said["object"], day))
+        self.db.after(self.notifier.wake)
+
+    def activity(self, limit: int = 60, before: int | None = None, frm: str | None = None, to: str | None = None) -> list[dict[str, Any]]:
+        where, args = timewords.within(frm, to, tz=self.tz, created="t")
+        rows = self.db.q(f"SELECT * FROM activity WHERE {' AND '.join(['(? IS NULL OR id<?)', *where])} ORDER BY id DESC LIMIT ?",
+                         (before, before, *args, max(1, min(200, limit))))
         return [{"id": r["id"], "at": iso(r["t"]), "who": r["who"], "via": r["via"], "action": r["action"],
                  "target": r["target"], "detail": jload(r["detail"], {}),
                  "can_undo": bool(r["undo"]) and not r["undone_at"], "undone": bool(r["undone_at"])} for r in rows]
@@ -158,12 +204,14 @@ class Trail(IngestMixin, ViewsMixin):
                     row = self.db.one("SELECT day FROM items WHERE id=?", (u["id"],))
                     touched_days += [row["day"]] if row else []
                 self.db.x(f"UPDATE {table} SET {cols} WHERE id=?", (*fields.values(), u["id"]))
+                self.db.x(f"UPDATE {table} SET updated_at=? WHERE id=?", (time.time(), u["id"]))
             else:
                 raise Invalid("That change can't be undone.")
             self.db.x("UPDATE activity SET undone_at=? WHERE id=?", (time.time(), activity_id))
-        self.log(a, "undo", r["target"], {"undid": r["action"], "activity": activity_id})
-        for d in set(touched_days):
-            self.mark_stale(d)
+            self.log(a, "undo", r["target"], {"undid": r["action"], "activity": activity_id},
+                     day=touched_days[-1] if touched_days else None)
+            for d in set(touched_days):
+                self.mark_stale(d)
         self.bus.publish({"type": "changed"})
         return {"ok": True, "undid": r["action"], "target": r["target"]}
 
@@ -198,11 +246,12 @@ class Trail(IngestMixin, ViewsMixin):
             "scan_wait_until": iso(d["scan_wait_until"]) if running or d["scan_requested_at"] else None,
             "scanning": bool(running), "key_prefix": key["prefix"] if key else "",
             "items": self.db.val("SELECT COUNT(*) FROM items WHERE device_id=? AND removed_at IS NULL", (d["id"],), 0),
-            "created_at": iso(d["created_at"]),
+            "created_at": iso(d["created_at"]), "updated_at": iso(d["updated_at"] or d["created_at"]),
         }
 
-    def devices(self) -> list[dict[str, Any]]:
-        return [self.device_out(d) for d in self.db.q("SELECT * FROM devices ORDER BY id")]
+    def devices(self, frm: str | None = None, to: str | None = None, by: str = "") -> list[dict[str, Any]]:
+        where, args = timewords.within(frm, to, by, self.tz, updated="COALESCE(updated_at, created_at)")
+        return [self.device_out(d) for d in self.db.q(f"SELECT * FROM devices WHERE {' AND '.join(['1', *where])} ORDER BY id", args)]
 
     @staticmethod
     def _roots(v: Any) -> list[str]:
@@ -221,11 +270,12 @@ class Trail(IngestMixin, ViewsMixin):
         if self.db.val("SELECT 1 FROM devices WHERE lower(name)=lower(?)", (name,)):
             raise Conflict("A computer with that name exists.")
         with self.db.tx():
-            did = self.db.x("INSERT INTO devices(name,os,roots,auto_every_hours,created_at) VALUES(?,?,?,?,?)",
+            now = time.time()
+            did = self.db.x("INSERT INTO devices(name,os,roots,auto_every_hours,created_at,updated_at) VALUES(?,?,?,?,?,?)",
                             (name, os_, jdump(self._roots(roots or ["~/Desktop"])),
-                             3 if auto_every_hours is None else max(0.0, float(auto_every_hours)), time.time())).lastrowid
+                             3 if auto_every_hours is None else max(0.0, float(auto_every_hours)), now, now)).lastrowid
             raw, _ = auth.issue(user_id, "key", f"Scanner: {name}", "scanner", did)
-        self.log(a, "device.add", name, {"device": did})
+            self.log(a, "device.add", name, {"device": did})
         self.bus.publish({"type": "device.changed", "device_id": did})
         return self.device_out(self.device_row(did)), raw
 
@@ -257,24 +307,28 @@ class Trail(IngestMixin, ViewsMixin):
             new[k] = v
         new = {k: v for k, v in new.items() if d[k] != v}
         if new:
-            self.db.x(f"UPDATE devices SET {', '.join(k + '=?' for k in new)} WHERE id=?", (*new.values(), device_id))
-            self.log(a, "device.update", d["name"], {k: jload(v, v) if k in ("roots", "ignore") else v for k, v in new.items()},
-                     {"op": "set", "table": "devices", "id": device_id, "fields": {k: d[k] for k in new}})
+            with self.db.tx():
+                self.db.x(f"UPDATE devices SET {', '.join(k + '=?' for k in new)}, updated_at=? WHERE id=?",
+                          (*new.values(), time.time(), device_id))
+                self.log(a, "device.update", d["name"], {k: jload(v, v) if k in ("roots", "ignore") else v for k, v in new.items()},
+                         {"op": "set", "table": "devices", "id": device_id, "fields": {k: d[k] for k in new}},
+                         title=new.get("name"))
             self.bus.publish({"type": "device.changed", "device_id": device_id})
         return self.device_out(self.device_row(device_id))
 
     def delete_device(self, a: Actor, device_id: int) -> None:
         d = self.device_row(device_id)
-        for t in self.db.q("SELECT id FROM items WHERE device_id=?", (device_id,)):
-            for strip in (False, True):
-                self.thumb_path(t["id"], strip).unlink(missing_ok=True)
+        pictures = [self.thumb_path(t["id"], strip) for t in self.db.q("SELECT id FROM items WHERE device_id=?", (device_id,))
+                    for strip in (False, True)]
         days = [r["day"] for r in self.db.q("SELECT DISTINCT day FROM items WHERE device_id=?", (device_id,))]
         with self.db.tx():
             self.db.x("DELETE FROM devices WHERE id=?", (device_id,))
-        for day in days:
-            self.mark_stale(day)
+            for day in days:
+                self.mark_stale(day)
+            self.log(a, "device.delete", d["name"], {}, object=f"device:{device_id}")
+        for p in pictures:
+            p.unlink(missing_ok=True)
         self._online.discard(device_id)
-        self.log(a, "device.delete", d["name"], {})
         self.bus.publish({"type": "device.changed", "device_id": device_id})
 
     def rotate_key(self, a: Actor, user_id: int, auth: Any, device_id: int) -> str:
@@ -282,7 +336,8 @@ class Trail(IngestMixin, ViewsMixin):
         with self.db.tx():
             self.db.x("DELETE FROM tokens WHERE device_id=? AND scope='scanner'", (device_id,))
             raw, _ = auth.issue(user_id, "key", f"Scanner: {d['name']}", "scanner", device_id)
-        self.log(a, "device.key", d["name"], {})
+            self.db.x("UPDATE devices SET updated_at=? WHERE id=?", (time.time(), device_id))
+            self.log(a, "device.key", d["name"], {}, object=f"device:{device_id}")
         return raw
 
     def request_scan(self, a: Actor, ids: list[int] | None = None) -> list[int]:
@@ -324,19 +379,16 @@ class Trail(IngestMixin, ViewsMixin):
 
     def entry_out(self, e: dict[str, Any]) -> dict[str, Any]:
         return {"id": e["id"], "day": e["day"], "at": iso(e["at"]), "title": e["title"], "details": e["details"],
-                "project": e["project"], "paths": jload(e["paths"], []), "by": e["by"]}
+                "project": e["project"], "paths": jload(e["paths"], []), "by": e["by"],
+                "created_at": iso(e["at"]), "updated_at": iso(e["updated_at"] or e["at"])}
 
-    def entries(self, day: str | None = None, frm: str | None = None, to: str | None = None, limit: int = 200) -> list[dict[str, Any]]:
-        where, args = ["deleted_at IS NULL"], []
+    def entries(self, day: str | None = None, frm: str | None = None, to: str | None = None, limit: int = 200,
+                by: str = "") -> list[dict[str, Any]]:
+        more, times = self.within(frm, to, by, "day", "at", "COALESCE(updated_at, at)")
+        where, args = ["deleted_at IS NULL", *more], [*times]
         if day:
             where.append("day=?")
             args.append(self.resolve_day(day))
-        if frm:
-            where.append("day>=?")
-            args.append(self.resolve_day(frm))
-        if to:
-            where.append("day<=?")
-            args.append(self.resolve_day(to))
         rows = self.db.q(f"SELECT * FROM entries WHERE {' AND '.join(where)} ORDER BY at DESC, id DESC LIMIT ?",
                          (*args, max(1, min(500, limit))))
         return [self.entry_out(r) for r in rows]
@@ -348,12 +400,14 @@ class Trail(IngestMixin, ViewsMixin):
             raise Invalid("Write a title for the entry.")
         d = self.resolve_day(day or "today")
         by = ((by or "").strip() or ("you" if a.via == "web" else a.who))[:60]
-        eid = self.db.x("INSERT INTO entries(day,at,title,details,project,paths,by) VALUES(?,?,?,?,?,?,?)",
-                        (d, time.time(), title[:200], (details or "")[:8000], (project or "").strip()[:80] or None,
-                         jdump([str(p)[:400] for p in (paths or [])][:50]), by)).lastrowid
-        self.log(a, "entry.add", title[:80], {"day": d, "by": by},
-                 {"op": "set", "table": "entries", "id": eid, "fields": {"deleted_at": time.time()}})
-        self.mark_stale(d)
+        now = time.time()
+        with self.db.tx():
+            eid = self.db.x("INSERT INTO entries(day,at,title,details,project,paths,by,updated_at) VALUES(?,?,?,?,?,?,?,?)",
+                            (d, now, title[:200], (details or "")[:8000], (project or "").strip()[:80] or None,
+                             jdump([str(p)[:400] for p in (paths or [])][:50]), by, now)).lastrowid
+            self.log(a, "entry.add", title[:80], {"day": d, "by": by},
+                     {"op": "set", "table": "entries", "id": eid, "fields": {"deleted_at": time.time()}}, title=title[:200], day=d)
+            self.mark_stale(d)
         self.bus.publish({"type": "entry.changed", "id": eid, "day": d})
         return self.entry_out(self.db.one("SELECT * FROM entries WHERE id=?", (eid,)))  # type: ignore[arg-type]
 
@@ -381,11 +435,14 @@ class Trail(IngestMixin, ViewsMixin):
             if e[k] != v:
                 new[k] = v
         if new:
-            self.db.x(f"UPDATE entries SET {', '.join(k + '=?' for k in new)} WHERE id=?", (*new.values(), eid))
-            self.log(a, "entry.update", e["title"][:80], {k: v for k, v in new.items() if k != "details"},
-                     {"op": "set", "table": "entries", "id": eid, "fields": {k: e[k] for k in new}})
-            for d in {e["day"], new.get("day", e["day"])}:
-                self.mark_stale(d)
+            with self.db.tx():
+                self.db.x(f"UPDATE entries SET {', '.join(k + '=?' for k in new)}, updated_at=? WHERE id=?",
+                          (*new.values(), time.time(), eid))
+                self.log(a, "entry.update", e["title"][:80], {k: v for k, v in new.items() if k != "details"},
+                         {"op": "set", "table": "entries", "id": eid, "fields": {k: e[k] for k in new}},
+                         title=new.get("title") or e["title"], day=new.get("day", e["day"]))
+                for d in {e["day"], new.get("day", e["day"])}:
+                    self.mark_stale(d)
             self.bus.publish({"type": "entry.changed", "id": eid, "day": new.get("day", e["day"])})
         return self.entry_out(self.db.one("SELECT * FROM entries WHERE id=?", (eid,)))  # type: ignore[arg-type]
 
@@ -393,10 +450,11 @@ class Trail(IngestMixin, ViewsMixin):
         e = self.db.one("SELECT * FROM entries WHERE id=? AND deleted_at IS NULL", (eid,))
         if not e:
             raise NotFound("No such entry.")
-        self.db.x("UPDATE entries SET deleted_at=? WHERE id=?", (time.time(), eid))
-        self.log(a, "entry.delete", e["title"][:80], {"day": e["day"]},
-                 {"op": "set", "table": "entries", "id": eid, "fields": {"deleted_at": None}})
-        self.mark_stale(e["day"])
+        with self.db.tx():
+            self.db.x("UPDATE entries SET deleted_at=?, updated_at=? WHERE id=?", (time.time(), time.time(), eid))
+            self.log(a, "entry.delete", e["title"][:80], {"day": e["day"]},
+                     {"op": "set", "table": "entries", "id": eid, "fields": {"deleted_at": None}}, title=e["title"])
+            self.mark_stale(e["day"])
         self.bus.publish({"type": "entry.changed", "id": eid, "day": e["day"]})
 
     # ------------------------------------------------------------------ days: staleness
@@ -404,7 +462,7 @@ class Trail(IngestMixin, ViewsMixin):
     def mark_stale(self, day: str) -> None:
         self.db.x("INSERT INTO days(day, stale) VALUES(?,1) ON CONFLICT(day) DO UPDATE SET stale=1", (day,))
         self.db.x("UPDATE project_days SET summary_stale=1 WHERE day=?", (day,))
-        self.on_stale()
+        self.db.after(self.on_stale)
 
     # ------------------------------------------------------------------ items: edits
 
@@ -421,11 +479,13 @@ class Trail(IngestMixin, ViewsMixin):
             if c != it["caption"]:
                 new["caption"] = c
         if new:
-            self.db.x(f"UPDATE items SET {', '.join(k + '=?' for k in new)} WHERE id=?", (*new.values(), item_id))
             action = "item.hide" if "hidden" in new else "item.caption"
-            self.log(a, action, it["name"], {k: v for k, v in new.items()},
-                     {"op": "set", "table": "items", "id": item_id, "fields": {k: it[k] for k in new}})
-            self.mark_stale(it["day"])
+            with self.db.tx():
+                self.db.x(f"UPDATE items SET {', '.join(k + '=?' for k in new)}, updated_at=? WHERE id=?",
+                          (*new.values(), time.time(), item_id))
+                self.log(a, action, it["name"], {k: v for k, v in new.items()},
+                         {"op": "set", "table": "items", "id": item_id, "fields": {k: it[k] for k in new}})
+                self.mark_stale(it["day"])
             self.bus.publish({"type": "item.changed", "id": item_id})
         return self.item_detail(item_id, base)
 

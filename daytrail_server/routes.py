@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import json
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -15,6 +15,7 @@ from .deps import current, need_full
 from .trail import Trail
 
 router = APIRouter(prefix="/api/v1")
+From = Annotated[str, Query(alias="from")]
 
 
 def trail(request: Request) -> Trail:
@@ -90,9 +91,9 @@ def scans_request(body: ScanRequest, request: Request) -> dict[str, Any]:
 
 
 @router.get("/scans")
-def scans(request: Request, device: int | None = None, limit: int = 30) -> dict[str, Any]:
+def scans(request: Request, device: int | None = None, limit: int = 30, start: From = "", to: str = "", by: str = "") -> dict[str, Any]:
     current(request)
-    return {"scans": trail(request).scans(device, limit)}
+    return {"scans": trail(request).scans(device, limit, start, to, by)}
 
 
 @router.get("/scans/{sid}")
@@ -108,9 +109,9 @@ def scan_status(request: Request) -> dict[str, Any]:
 
 
 @router.get("/devices")
-def devices(request: Request) -> dict[str, Any]:
+def devices(request: Request, start: From = "", to: str = "", by: str = "") -> dict[str, Any]:
     current(request)
-    return {"devices": trail(request).devices()}
+    return {"devices": trail(request).devices(start, to, by)}
 
 
 @router.post("/devices")
@@ -171,9 +172,18 @@ def calendar(request: Request, frm: str = "", to: str = "", kind: str = "", made
     return trail(request).calendar(q.get("from", frm), q.get("to", to), kind, made_by)
 
 
+RANGE = {"from", "to", "kinds", "actor", "limit", "cursor"}
+
+
 @router.get("/changes")
-def changes(request: Request, scan: str = "last", device: str = "") -> dict[str, Any]:
+def changes(request: Request, scan: str = "last", device: str = "", start: From = "", to: str = "", kinds: str = "",
+            actor: str = "", limit: int = 50, cursor: str = "") -> dict[str, Any]:
+    """Two answers. As it always was, what the last scan (or `scan`) found. With any of from, to, kinds, actor, limit or
+    cursor, and without scan and device: what was done in Daytrail itself, see docs/CHANGES.md."""
     current(request)
+    asked = set(request.query_params)
+    if asked & RANGE and not asked & {"scan", "device"}:
+        return trail(request).changelog.list(start, to, kinds, actor, limit, cursor)
     return trail(request).changes(scan, device or None)
 
 
@@ -188,11 +198,10 @@ def facets(request: Request) -> dict[str, Any]:
 @router.get("/items")
 def items(request: Request, kind: str = "", subkind: str = "", device: str = "", project: str | None = None,
           made_by: str = "", day: str = "", q: str = "", removed: str = "hide", hidden: str = "hide",
-          baseline: str = "all", limit: int = 60, cursor: str = "") -> dict[str, Any]:
+          baseline: str = "all", limit: int = 60, cursor: str = "", start: From = "", to: str = "", by: str = "") -> dict[str, Any]:
     current(request)
-    p = request.query_params
-    return trail(request).list_items(kind, subkind, device or None, project, made_by, day, p.get("from", ""), p.get("to", ""), q,
-                                     removed, hidden, baseline, limit, cursor)
+    return trail(request).list_items(kind, subkind, device or None, project, made_by, day, start, to, q,
+                                     removed, hidden, baseline, limit, cursor, by=by)
 
 
 @router.get("/items/{iid}")
@@ -236,9 +245,9 @@ def strip(iid: int, request: Request) -> FileResponse:
 # ---------------------------------------------------------------------------- projects, sessions, entries
 
 @router.get("/projects")
-def projects(request: Request, q: str = "") -> dict[str, Any]:
+def projects(request: Request, q: str = "", start: From = "", to: str = "", by: str = "") -> dict[str, Any]:
     current(request)
-    return {"projects": trail(request).projects(q)}
+    return {"projects": trail(request).projects(q, start, to, by)}
 
 
 @router.get("/projects/{pid}")
@@ -249,10 +258,9 @@ def project(pid: str, request: Request, days: int = 30) -> dict[str, Any]:
 
 @router.get("/sessions")
 def sessions(request: Request, day: str = "", agent: str = "", project: str = "", device: str = "",
-             limit: int = 100) -> dict[str, Any]:
+             limit: int = 100, start: From = "", to: str = "", by: str = "") -> dict[str, Any]:
     current(request)
-    p = request.query_params
-    return {"sessions": trail(request).sessions(day, p.get("from", ""), p.get("to", ""), agent, project, device or None, limit)}
+    return {"sessions": trail(request).sessions(day, start, to, agent, project, device or None, limit, by)}
 
 
 @router.get("/agents/summary")
@@ -262,10 +270,9 @@ def agents_summary(request: Request, days: int = 30) -> dict[str, Any]:
 
 
 @router.get("/entries")
-def entries(request: Request, day: str = "", limit: int = 200) -> dict[str, Any]:
+def entries(request: Request, day: str = "", limit: int = 200, start: From = "", to: str = "", by: str = "") -> dict[str, Any]:
     current(request)
-    p = request.query_params
-    return {"entries": trail(request).entries(day or None, p.get("from"), p.get("to"), limit)}
+    return {"entries": trail(request).entries(day or None, start, to, limit, by)}
 
 
 @router.post("/entries")
@@ -288,9 +295,9 @@ def delete_entry(eid: int, request: Request) -> dict[str, Any]:
 
 
 @router.get("/search")
-def search(request: Request, q: str = "") -> dict[str, Any]:
+def search(request: Request, q: str = "", start: From = "", to: str = "", by: str = "") -> dict[str, Any]:
     current(request)
-    return trail(request).search(q)
+    return trail(request).search(q, frm=start, to=to, by=by)
 
 
 @router.get("/digest")
@@ -331,9 +338,9 @@ async def patch_settings(body: SettingsPatch, request: Request) -> dict[str, Any
 
 
 @router.get("/activity")
-def activity(request: Request, limit: int = 60, before: int | None = None) -> dict[str, Any]:
+def activity(request: Request, limit: int = 60, before: int | None = None, start: From = "", to: str = "") -> dict[str, Any]:
     current(request)
-    return {"activity": trail(request).activity(limit, before)}
+    return {"activity": trail(request).activity(limit, before, start, to)}
 
 
 @router.post("/activity/{aid}/undo")

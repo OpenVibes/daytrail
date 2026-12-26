@@ -24,6 +24,8 @@ class Settings:
     model: str = "qwen2.5:7b"
     vision_model: str = ""                          # empty = no captions
     public_url: str = ""                            # absolute links in /digest; empty = from the request's Host
+    notify_url: str = ""                            # alerts to Pingdesk; off unless both are set
+    notify_key: str = ""
     demo: bool = False
     run_background: bool = True
 
@@ -41,5 +43,7 @@ class Settings:
             model=os.environ.get("DAYTRAIL_MODEL", "qwen2.5:7b"),
             vision_model=os.environ.get("DAYTRAIL_VISION_MODEL", "").strip(),
             public_url=os.environ.get("DAYTRAIL_PUBLIC_URL", "").strip().rstrip("/"),
+            notify_url=os.environ.get("NOTIFY_URL", "").strip(),
+            notify_key=os.environ.get("NOTIFY_KEY", "").strip(),
             demo=_on("DAYTRAIL_DEMO", "off"),
         )

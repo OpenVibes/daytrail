@@ -7,6 +7,7 @@ import time
 from datetime import datetime, timedelta
 from typing import Any
 
+from . import timewords
 from .db import Invalid, NotFound, iso, jload
 from .story import template_story
 
@@ -56,6 +57,7 @@ class ViewsMixin:
             "made_by": r["made_by"], "made_by_evidence": r["made_by_evidence"], "caption": r["caption"],
             "copies": r.get("copies", 0), "first_scan_id": r["first_scan_id"], "last_scan_id": r["last_scan_id"],
             "removed": r["removed_at"] is not None, "hidden": bool(r["hidden"]), "baseline": bool(r["baseline"]),
+            "created_at": iso(r["created_at"]), "updated_at": iso(r["updated_at"] or r["created_at"]),
         }
 
     def _device_id(self, ref: Any) -> int:
@@ -64,9 +66,11 @@ class ViewsMixin:
     def list_items(self, kind: str = "", subkind: str = "", device: Any = None, project: str | None = None,
                    made_by: str = "", day: str = "", frm: str = "", to: str = "", q: str = "", removed: str = "hide",
                    hidden: str = "hide", baseline: str = "all", limit: int = 60, cursor: str = "",
-                   base: str = "") -> dict[str, Any]:
-        where, args = [], []
-        dayed = bool(day or frm or to)
+                   base: str = "", by: str = "") -> dict[str, Any]:
+        """Without `by` a range goes by the day something was made; `created` is when a scan first saw the file."""
+        where, args = self.within(frm, to, by, "i.day", "i.created_at" if by else "i.made_at",
+                                  "COALESCE(i.updated_at, i.created_at)")
+        dayed = bool(day or frm or to) and not by
         scope = "day" if dayed else "all"
         if kind:
             where.append("i.kind=?")
@@ -86,12 +90,6 @@ class ViewsMixin:
         if day:
             where.append("i.day=?")
             args.append(self.resolve_day(day))
-        if frm:
-            where.append("i.day>=?")
-            args.append(self.resolve_day(frm))
-        if to:
-            where.append("i.day<=?")
-            args.append(self.resolve_day(to))
         if q.strip():
             like = "%" + q.strip().replace("%", r"\%").replace("_", r"\_") + "%"
             where.append("(i.name LIKE ? ESCAPE '\\' OR i.path LIKE ? ESCAPE '\\' OR COALESCE(i.caption,'') LIKE ? ESCAPE '\\')")
@@ -171,20 +169,15 @@ class ViewsMixin:
         return {"id": s["id"], "device_id": s["device_id"], "device": s["device_name"], "agent": s["agent"],
                 "session_key": s["session_key"], "cwd": s["cwd"], "project": s["project_name"],
                 "started_at": iso(s["started_at"]), "ended_at": iso(s["ended_at"]), "day": s["day"], "title": s["title"],
-                "prompts": s["prompts"], "files_written": jload(s["files_written"], []), "tokens": s["tokens"]}
+                "prompts": s["prompts"], "files_written": jload(s["files_written"], []), "tokens": s["tokens"],
+                "created_at": iso(s["started_at"]), "updated_at": iso(s["ended_at"])}
 
     def sessions(self, day: str = "", frm: str = "", to: str = "", agent: str = "", project: str = "", device: Any = None,
-                 limit: int = 100) -> list[dict[str, Any]]:
-        where, args = [], []
+                 limit: int = 100, by: str = "") -> list[dict[str, Any]]:
+        where, args = self.within(frm, to, by, "s.day", "s.started_at", "s.ended_at")
         if day:
             where.append("s.day=?")
             args.append(self.resolve_day(day))
-        if frm:
-            where.append("s.day>=?")
-            args.append(self.resolve_day(frm))
-        if to:
-            where.append("s.day<=?")
-            args.append(self.resolve_day(to))
         if agent:
             where.append("s.agent=?")
             args.append(agent)
@@ -375,6 +368,7 @@ class ViewsMixin:
     # ------------------------------------------------------------------ calendar
 
     def calendar(self, frm: str = "", to: str = "", kind: str = "", made_by: str = "") -> dict[str, Any]:
+        frm, to = self.day_ends(frm, to)
         to_d = self.resolve_day(to or "today")
         frm_d = self.resolve_day(frm) if frm else self.shift(to_d, -364)
         if frm_d > to_d:
@@ -526,7 +520,8 @@ class ViewsMixin:
         return {"id": first["id"], "name": first["name"], "devices": sorted({r["device_name"] for r in rows}),
                 "device_ids": [r["device_id"] for r in rows], "is_git": bool(git), "branch": git[0]["branch"] if git else None,
                 "paths": [r["path"] for r in rows if r["path"]], "first_seen": iso(min(r["first_seen"] for r in rows)),
-                "last_active": iso(last) if last else None, "totals": tot, "sparkline": spark, "uncommitted": unc}
+                "last_active": iso(last) if last else None, "totals": tot, "sparkline": spark, "uncommitted": unc,
+                "created_at": iso(min(r["first_seen"] for r in rows)), "updated_at": iso(last or min(r["first_seen"] for r in rows))}
 
     def _project_totals(self) -> dict[str, dict[str, Any]]:
         t: dict[str, dict[str, Any]] = {}
@@ -557,12 +552,21 @@ class ViewsMixin:
                 arr[idx] += r["n"] or 0
         return out
 
-    def projects(self, q: str = "") -> list[dict[str, Any]]:
+    def projects(self, q: str = "", frm: str = "", to: str = "", by: str = "") -> list[dict[str, Any]]:
+        """`created` is when a scan first saw the project, `updated` when something last happened in it."""
+        conditions, _ = timewords.within(frm, to, by, self.tz)               # says so when a word can't be read
+        a, b = timewords.span(frm, to, self.tz)
         groups, tot, spark = self._project_rows(), self._project_totals(), self._sparklines()
         out = []
         for key, rows in groups.items():
             if q and q.lower() not in key:
                 continue
+            if conditions:
+                at = min(r["first_seen"] for r in rows)
+                if by.strip().lower() == "updated":
+                    at = max((r["last_active"] or 0 for r in rows), default=0) or at
+                if (a is not None and at < a) or (b is not None and at >= b):
+                    continue
             out.append(self._project_out(rows, tot.get(key) or {"artefacts": 0, "commits": 0, "sessions": 0, "lines_added": 0,
                                                               "lines_removed": 0, "files_touched": 0}, spark.get(key) or [0] * 30))
         out.sort(key=lambda p: p["last_active"] or "", reverse=True)
@@ -606,13 +610,17 @@ class ViewsMixin:
 
     # ------------------------------------------------------------------ search, digest
 
-    def search(self, q: str, base: str = "") -> dict[str, Any]:
+    def search(self, q: str, base: str = "", frm: str = "", to: str = "", by: str = "") -> dict[str, Any]:
+        """With a range: days in it, and the projects and files that `/projects` and `/items` give for it."""
         q = (q or "").strip()
+        a, b = self.day_ends(frm, to)
+        first, last = self.resolve_day(a) if a else "", self.resolve_day(b) if b else "9999"
+        timewords.within(frm, to, by, self.tz)
         if not q:
             return {"days": [], "projects": [], "items": []}
         like = "%" + q.replace("%", r"\%").replace("_", r"\_") + "%"
-        days = self.db.q("SELECT day, headline FROM days WHERE (headline LIKE ? ESCAPE '\\' OR story LIKE ? ESCAPE '\\' OR day LIKE ? ESCAPE '\\') "
-                         "AND story!='' ORDER BY day DESC LIMIT 6", (like, like, like))
+        days = self.db.q("SELECT day, headline FROM days WHERE day>=? AND day<=? AND (headline LIKE ? ESCAPE '\\' OR story LIKE ? ESCAPE '\\' OR day LIKE ? ESCAPE '\\') "
+                         "AND story!='' ORDER BY day DESC LIMIT 6", (first, last, like, like, like))
         if len(days) < 6:
             seen = {d["day"] for d in days}
             for r in self.db.q(
@@ -620,15 +628,15 @@ class ViewsMixin:
                 "UNION SELECT day FROM commits WHERE day LIKE ? ESCAPE '\\' "
                 "UNION SELECT day FROM sessions WHERE day LIKE ? ESCAPE '\\' "
                 "UNION SELECT day FROM entries WHERE deleted_at IS NULL AND (day LIKE ? ESCAPE '\\' OR title LIKE ? ESCAPE '\\')) "
-                "ORDER BY day DESC LIMIT 6",
-                (like, like, like, like, like),
+                "WHERE day>=? AND day<=? ORDER BY day DESC LIMIT 6",
+                (like, like, like, like, like, first, last),
             ):
                 if r["day"] not in seen and len(days) < 6:
                     hl = template_story(self.day_facts(r["day"], base))[0]
                     days.append({"day": r["day"], "headline": hl})
                     seen.add(r["day"])
-        projects = [{"id": p["id"], "name": p["name"]} for p in self.projects(q)[:6]]
-        items = self.list_items(q=q, limit=8, base=base)["items"]
+        projects = [{"id": p["id"], "name": p["name"]} for p in self.projects(q, frm, to, by)[:6]]
+        items = self.list_items(q=q, frm=frm, to=to, limit=8, base=base, by=by)["items"]
         return {"days": days, "projects": projects, "items": items}
 
     DIGEST_ABOUT = ("Daytrail's digest: what was made on each day on the owner's computers, written for content tools. "
@@ -643,6 +651,7 @@ class ViewsMixin:
     }
 
     def digest(self, frm: str = "", to: str = "", base: str = "") -> dict[str, Any]:
+        frm, to = self.day_ends(frm, to)
         to_d = self.resolve_day(to or "today")
         frm_d = self.resolve_day(frm) if frm else self.shift(to_d, -6)
         n = (datetime.strptime(to_d, "%Y-%m-%d") - datetime.strptime(frm_d, "%Y-%m-%d")).days + 1

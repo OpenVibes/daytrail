@@ -13,7 +13,9 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
+
+from .notify import init_outbox
 
 SCHEMA_VERSION = 2
 
@@ -215,6 +217,10 @@ CREATE TABLE IF NOT EXISTS activity(
 );
 """
 
+# Columns that came after 0.1.0: (table, column, type). They may be null, so an older version can still open the file.
+ADDED = [("items", "updated_at", "REAL"), ("entries", "updated_at", "REAL"), ("devices", "updated_at", "REAL"),
+         ("activity", "object", "TEXT"), ("activity", "title", "TEXT")]
+
 
 class TrailError(Exception):
     status = 400
@@ -285,6 +291,7 @@ class DB:
         c = sqlite3.connect(self.path, timeout=30)
         c.execute("PRAGMA journal_mode=WAL")
         c.executescript(SCHEMA)
+        init_outbox(c)
         c.execute("BEGIN IMMEDIATE")
         version = c.execute("SELECT version FROM schema_version").fetchone()
         if version is None:
@@ -297,6 +304,17 @@ class DB:
                       "WHERE device_id=devices.id AND status='running') WHERE scan_requested_at IS NULL")
             c.execute("UPDATE days SET stale=1 WHERE model='template' OR LENGTH(headline)>70")
             c.execute("UPDATE schema_version SET version=?", (SCHEMA_VERSION,))
+        for table, column, kind in ADDED:
+            if column not in {r[1] for r in c.execute(f"PRAGMA table_info({table})")}:
+                c.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
+        # What scans changed before the column was there, or while an older version ran.
+        c.execute("UPDATE items SET updated_at=s.at FROM (SELECT item_id, MAX(at) AS at FROM changes GROUP BY item_id) s "
+                  "WHERE s.item_id=items.id AND s.at>COALESCE(items.updated_at, items.created_at)")
+        for table in ("items", "entries", "devices"):                       # and what the log says was edited
+            c.execute(f"UPDATE {table} SET updated_at=s.at FROM (SELECT json_extract(undo, '$.id') AS id, "
+                      "MAX(max(t, COALESCE(undone_at, 0))) AS at FROM activity WHERE action!='entry.add' AND undo IS NOT NULL "
+                      f"AND json_extract(undo, '$.table')=? GROUP BY 1) s WHERE s.id={table}.id "
+                      f"AND s.at>COALESCE({table}.updated_at, 0)", (table,))
         c.commit()
         c.close()
 
@@ -308,8 +326,15 @@ class DB:
             c.execute("PRAGMA foreign_keys=ON")
             c.execute("PRAGMA synchronous=NORMAL")
             c.execute("PRAGMA busy_timeout=30000")
-            self._local.c = c
+            self._local.c, self._local.after = c, []
         return c
+
+    def after(self, fn: Callable[[], Any]) -> None:
+        """Run `fn` once the open transaction is saved (never, if it fails); at once when there is none."""
+        if self.conn().in_transaction:
+            self._local.after.append(fn)
+        else:
+            fn()
 
     def q(self, sql: str, args: tuple | list | dict = ()) -> list[dict[str, Any]]:
         return [dict(r) for r in self.conn().execute(sql, args).fetchall()]
@@ -336,8 +361,12 @@ class DB:
             yield c
             c.execute("COMMIT")
         except BaseException:
+            self._local.after = []
             c.execute("ROLLBACK")
             raise
+        done, self._local.after = self._local.after, []
+        for fn in done:
+            fn()
 
     def meta(self, key: str, default: Any = None) -> Any:
         return jload(self.val("SELECT value FROM meta WHERE key=?", (key,)), default)

@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import asyncio
 import threading
-from typing import Any
+from typing import Any, Callable
 
 
 class Bus:
-    def __init__(self) -> None:
+    def __init__(self, after: Callable[[Callable[[], Any]], None] | None = None) -> None:
+        self.after = after or (lambda fn: fn())     # DB.after: nobody hears of a change before it is saved
         self.loop: asyncio.AbstractEventLoop | None = None
         self.subs: set[asyncio.Queue[dict[str, Any]]] = set()
         self._lock = threading.Lock()
@@ -34,6 +35,10 @@ class Bus:
             self.subs.discard(q)
 
     def publish(self, event: dict[str, Any]) -> None:
+        if self.loop is not None:
+            self.after(lambda: self._send(event))
+
+    def _send(self, event: dict[str, Any]) -> None:
         loop = self.loop
         if loop is None or loop.is_closed():
             return

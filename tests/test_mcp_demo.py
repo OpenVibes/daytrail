@@ -83,7 +83,7 @@ def test_mcp_over_http(client):
     tools_read = {t["name"] for t in rpc(read, "tools/list")["tools"]}
     assert set(tools_full) == {"today", "get_day", "calendar", "since_last_scan", "list_artifacts", "get_artifact",
                                "list_projects", "get_project", "agent_sessions", "request_scan", "scan_status",
-                               "log_work", "digest"}
+                               "log_work", "digest", "changes"}
     assert "log_work" not in tools_read and "request_scan" not in tools_read and "digest" in tools_read
     assert "from" in tools_full["digest"]["inputSchema"]["properties"]
     res = rpc(full, "tools/call", {"name": "log_work", "arguments": {"title": "Over HTTP", "agent": "codex"}})

@@ -1,0 +1,5183 @@
+{
+ "now": 1796218800.2459822,
+ "rest": {
+  "/scans": {
+   "scans": [
+    {
+     "id": 5,
+     "device_id": 1,
+     "device": "Studio",
+     "trigger": "cli",
+     "started_at": "2026-12-02T07:00:00Z",
+     "finished_at": "2026-12-02T07:20:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 0,
+      "changed": 1,
+      "removed": 1,
+      "bytes_added": 0,
+      "commits": 0,
+      "sessions": 0
+     },
+     "error": null,
+     "baseline": false
+    },
+    {
+     "id": 4,
+     "device_id": 2,
+     "device": "Home Server",
+     "trigger": "button",
+     "started_at": "2026-12-01T06:30:00Z",
+     "finished_at": "2026-12-01T06:50:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 1,
+      "changed": 0,
+      "removed": 0,
+      "bytes_added": 5000,
+      "commits": 0,
+      "sessions": 1
+     },
+     "error": null,
+     "baseline": false
+    },
+    {
+     "id": 3,
+     "device_id": 1,
+     "device": "Studio",
+     "trigger": "cli",
+     "started_at": "2026-12-01T05:50:00Z",
+     "finished_at": "2026-12-01T06:10:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 4,
+      "changed": 0,
+      "removed": 0,
+      "bytes_added": 89000,
+      "commits": 3,
+      "sessions": 2
+     },
+     "error": null,
+     "baseline": false
+    },
+    {
+     "id": 2,
+     "device_id": 2,
+     "device": "Home Server",
+     "trigger": "first",
+     "started_at": "2026-12-01T05:20:00Z",
+     "finished_at": "2026-12-01T05:40:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 0,
+      "changed": 0,
+      "removed": 0,
+      "bytes_added": 0,
+      "commits": 0,
+      "sessions": 0
+     },
+     "error": null,
+     "baseline": true
+    },
+    {
+     "id": 1,
+     "device_id": 1,
+     "device": "Studio",
+     "trigger": "first",
+     "started_at": "2026-12-01T04:50:00Z",
+     "finished_at": "2026-12-01T05:10:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 0,
+      "changed": 0,
+      "removed": 0,
+      "bytes_added": 0,
+      "commits": 0,
+      "sessions": 0
+     },
+     "error": null,
+     "baseline": true
+    }
+   ]
+  },
+  "/scans?limit=2": {
+   "scans": [
+    {
+     "id": 5,
+     "device_id": 1,
+     "device": "Studio",
+     "trigger": "cli",
+     "started_at": "2026-12-02T07:00:00Z",
+     "finished_at": "2026-12-02T07:20:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 0,
+      "changed": 1,
+      "removed": 1,
+      "bytes_added": 0,
+      "commits": 0,
+      "sessions": 0
+     },
+     "error": null,
+     "baseline": false
+    },
+    {
+     "id": 4,
+     "device_id": 2,
+     "device": "Home Server",
+     "trigger": "button",
+     "started_at": "2026-12-01T06:30:00Z",
+     "finished_at": "2026-12-01T06:50:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 1,
+      "changed": 0,
+      "removed": 0,
+      "bytes_added": 5000,
+      "commits": 0,
+      "sessions": 1
+     },
+     "error": null,
+     "baseline": false
+    }
+   ]
+  },
+  "/scans?device=1": {
+   "scans": [
+    {
+     "id": 5,
+     "device_id": 1,
+     "device": "Studio",
+     "trigger": "cli",
+     "started_at": "2026-12-02T07:00:00Z",
+     "finished_at": "2026-12-02T07:20:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 0,
+      "changed": 1,
+      "removed": 1,
+      "bytes_added": 0,
+      "commits": 0,
+      "sessions": 0
+     },
+     "error": null,
+     "baseline": false
+    },
+    {
+     "id": 3,
+     "device_id": 1,
+     "device": "Studio",
+     "trigger": "cli",
+     "started_at": "2026-12-01T05:50:00Z",
+     "finished_at": "2026-12-01T06:10:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 4,
+      "changed": 0,
+      "removed": 0,
+      "bytes_added": 89000,
+      "commits": 3,
+      "sessions": 2
+     },
+     "error": null,
+     "baseline": false
+    },
+    {
+     "id": 1,
+     "device_id": 1,
+     "device": "Studio",
+     "trigger": "first",
+     "started_at": "2026-12-01T04:50:00Z",
+     "finished_at": "2026-12-01T05:10:00Z",
+     "status": "done",
+     "counts": {
+      "seen": 0,
+      "added": 0,
+      "changed": 0,
+      "removed": 0,
+      "bytes_added": 0,
+      "commits": 0,
+      "sessions": 0
+     },
+     "error": null,
+     "baseline": true
+    }
+   ]
+  },
+  "/scan/status": {
+   "scanning": false,
+   "last_scan_at": "2026-12-02T07:20:00Z",
+   "devices": [
+    {
+     "device_id": 1,
+     "name": "Studio",
+     "enabled": true,
+     "online": false,
+     "scanning": false,
+     "scan": null,
+     "last_scan": {
+      "id": 5,
+      "device_id": 1,
+      "device": "Studio",
+      "trigger": "cli",
+      "started_at": "2026-12-02T07:00:00Z",
+      "finished_at": "2026-12-02T07:20:00Z",
+      "status": "done",
+      "counts": {
+       "seen": 0,
+       "added": 0,
+       "changed": 1,
+       "removed": 1,
+       "bytes_added": 0,
+       "commits": 0,
+       "sessions": 0
+      },
+      "error": null,
+      "baseline": false
+     },
+     "scan_wait_until": null,
+     "scan_requested_at": null
+    },
+    {
+     "device_id": 2,
+     "name": "Home Server",
+     "enabled": true,
+     "online": false,
+     "scanning": false,
+     "scan": null,
+     "last_scan": {
+      "id": 4,
+      "device_id": 2,
+      "device": "Home Server",
+      "trigger": "button",
+      "started_at": "2026-12-01T06:30:00Z",
+      "finished_at": "2026-12-01T06:50:00Z",
+      "status": "done",
+      "counts": {
+       "seen": 0,
+       "added": 1,
+       "changed": 0,
+       "removed": 0,
+       "bytes_added": 5000,
+       "commits": 0,
+       "sessions": 1
+      },
+      "error": null,
+      "baseline": false
+     },
+     "scan_wait_until": null,
+     "scan_requested_at": null
+    }
+   ]
+  },
+  "/devices": {
+   "devices": [
+    {
+     "id": 1,
+     "name": "Studio",
+     "os": "mac",
+     "roots": [
+      "~/Desktop"
+     ],
+     "ignore": [],
+     "read_agent_logs": true,
+     "backfill_days": 30,
+     "auto_every_hours": 6.0,
+     "enabled": true,
+     "scanner_version": null,
+     "last_seen": "2026-12-02T07:20:00Z",
+     "online": false,
+     "last_scan_id": 5,
+     "last_scan": {
+      "id": 5,
+      "device_id": 1,
+      "device": "Studio",
+      "trigger": "cli",
+      "started_at": "2026-12-02T07:00:00Z",
+      "finished_at": "2026-12-02T07:20:00Z",
+      "status": "done",
+      "counts": {
+       "seen": 0,
+       "added": 0,
+       "changed": 1,
+       "removed": 1,
+       "bytes_added": 0,
+       "commits": 0,
+       "sessions": 0
+      },
+      "error": null,
+      "baseline": false
+     },
+     "scan_requested_at": null,
+     "scan_wait_until": null,
+     "scanning": false,
+     "key_prefix": "dtk_uQJN",
+     "items": 4,
+     "created_at": "2026-12-01T04:30:00Z"
+    },
+    {
+     "id": 2,
+     "name": "Home Server",
+     "os": "linux",
+     "roots": [
+      "~/Desktop"
+     ],
+     "ignore": [],
+     "read_agent_logs": true,
+     "backfill_days": 30,
+     "auto_every_hours": 3.0,
+     "enabled": true,
+     "scanner_version": null,
+     "last_seen": "2026-12-01T06:50:00Z",
+     "online": false,
+     "last_scan_id": 4,
+     "last_scan": {
+      "id": 4,
+      "device_id": 2,
+      "device": "Home Server",
+      "trigger": "button",
+      "started_at": "2026-12-01T06:30:00Z",
+      "finished_at": "2026-12-01T06:50:00Z",
+      "status": "done",
+      "counts": {
+       "seen": 0,
+       "added": 1,
+       "changed": 0,
+       "removed": 0,
+       "bytes_added": 5000,
+       "commits": 0,
+       "sessions": 1
+      },
+      "error": null,
+      "baseline": false
+     },
+     "scan_requested_at": null,
+     "scan_wait_until": null,
+     "scanning": false,
+     "key_prefix": "dtk_aXll",
+     "items": 1,
+     "created_at": "2026-12-01T04:40:00Z"
+    }
+   ]
+  },
+  "/days/2026-12-01": {
+   "day": "2026-12-01",
+   "weekday": "Tuesday",
+   "is_today": false,
+   "headline": "1 APK, 1 data file and 1 commit",
+   "story": "In Mosswicket, Claude Code made app.apk. The commit log includes “Commit 3”.\n\nIn Harbour, Claude Code made server.log.csv.\n\nClaude Code worked in Harbour on “Session b1”.\n\nDesk agent logged “Built the harbour map”.",
+   "highlights": [
+    "app.apk",
+    "server.log.csv"
+   ],
+   "model": "template",
+   "generated_at": null,
+   "stale": true,
+   "stats": {
+    "artefacts": 2,
+    "bytes": 75000,
+    "by_kind": {
+     "app": 1,
+     "data": 1
+    },
+    "by_subkind": {
+     "app.apk": 1,
+     "data.csv": 1
+    },
+    "by_made_by": {
+     "claude": 2
+    },
+    "commits": 1,
+    "commits_by": {
+     "claude": 1
+    },
+    "lines_added": 30,
+    "lines_removed": 3,
+    "files_touched": 1,
+    "sessions": 2,
+    "sessions_by": {
+     "claude": 1,
+     "codex": 1
+    },
+    "projects": 2
+   },
+   "previous": {
+    "day": "2026-11-30",
+    "stats": {
+     "artefacts": 1,
+     "bytes": 9000,
+     "by_kind": {
+      "video": 1
+     },
+     "by_subkind": {
+      "video.mp4": 1
+     },
+     "by_made_by": {
+      "codex": 1
+     },
+     "commits": 1,
+     "commits_by": {
+      "you": 1
+     },
+     "lines_added": 20,
+     "lines_removed": 2,
+     "files_touched": 1,
+     "sessions": 1,
+     "sessions_by": {
+      "claude": 1
+     },
+     "projects": 1
+    }
+   },
+   "average7": {
+    "artefacts": 0.14,
+    "bytes": 1285.71,
+    "commits": 0.29,
+    "lines_added": 4.29,
+    "lines_removed": 0.43,
+    "files_touched": 0.14,
+    "sessions": 0.14,
+    "projects": 0.29
+   },
+   "hourly": {
+    "claude": [
+     0,
+     0,
+     0,
+     0,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "projects": [
+    {
+     "id": 1,
+     "name": "Mosswicket",
+     "summary": "",
+     "commits": 1,
+     "lines_added": 30,
+     "lines_removed": 3,
+     "files_touched": 1,
+     "artefacts": 1,
+     "devices": [
+      "Studio"
+     ],
+     "commit_subjects": [
+      "Commit 3"
+     ],
+     "thumbs": []
+    },
+    {
+     "id": 3,
+     "name": "Harbour",
+     "summary": "",
+     "commits": 0,
+     "lines_added": 0,
+     "lines_removed": 0,
+     "files_touched": 0,
+     "artefacts": 1,
+     "devices": [
+      "Home Server"
+     ],
+     "commit_subjects": [],
+     "thumbs": []
+    }
+   ],
+   "artefacts": [
+    {
+     "id": 6,
+     "device_id": 2,
+     "device": "Home Server",
+     "path": "~/Desktop/Harbour/server.log.csv",
+     "name": "server.log.csv",
+     "project": "Harbour",
+     "kind": "data",
+     "subkind": "csv",
+     "size": 5000,
+     "mtime": "2026-12-01T05:40:00Z",
+     "made_at": "2026-12-01T05:40:00Z",
+     "day": "2026-12-01",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 4,
+     "last_scan_id": 4,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 4,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/app.apk",
+     "name": "app.apk",
+     "project": "Mosswicket",
+     "kind": "app",
+     "subkind": "apk",
+     "size": 70000,
+     "mtime": "2026-12-01T04:40:00Z",
+     "made_at": "2026-12-01T04:40:00Z",
+     "day": "2026-12-01",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    }
+   ],
+   "artefacts_total": 2,
+   "sessions": [
+    {
+     "id": 3,
+     "device_id": 2,
+     "device": "Home Server",
+     "agent": "claude",
+     "session_key": "b1",
+     "cwd": "~/Desktop/Harbour",
+     "project": "Harbour",
+     "started_at": "2026-12-01T05:40:00Z",
+     "ended_at": "2026-12-01T06:10:00Z",
+     "day": "2026-12-01",
+     "title": "Session b1",
+     "prompts": 4,
+     "files_written": [],
+     "tokens": 1000
+    },
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "agent": "codex",
+     "session_key": "a2",
+     "cwd": "~/Desktop/Mosswicket",
+     "project": "Mosswicket",
+     "started_at": "2026-12-01T04:40:00Z",
+     "ended_at": "2026-12-01T05:10:00Z",
+     "day": "2026-12-01",
+     "title": "Session a2",
+     "prompts": 4,
+     "files_written": [],
+     "tokens": 1000
+    }
+   ],
+   "entries": [
+    {
+     "id": 2,
+     "day": "2026-12-01",
+     "at": "2026-12-02T07:40:00Z",
+     "title": "Built the harbour map",
+     "details": "",
+     "project": null,
+     "paths": [
+      "~/Harbour/map.svg"
+     ],
+     "by": "Desk agent"
+    }
+   ]
+  },
+  "/days/2026-12-02": {
+   "day": "2026-12-02",
+   "weekday": "Wednesday",
+   "is_today": true,
+   "headline": "1 banner",
+   "story": "In Mosswicket, Claude Code made banner.png.\n\nYou logged “Gone and back”.\n\nYou logged “Painted the garden shed”.",
+   "highlights": [
+    "banner.png"
+   ],
+   "model": "template",
+   "generated_at": null,
+   "stale": true,
+   "stats": {
+    "artefacts": 1,
+    "bytes": 5100,
+    "by_kind": {
+     "image": 1
+    },
+    "by_subkind": {
+     "image.banner": 1
+    },
+    "by_made_by": {
+     "claude": 1
+    },
+    "commits": 0,
+    "commits_by": {},
+    "lines_added": 0,
+    "lines_removed": 0,
+    "files_touched": 0,
+    "sessions": 0,
+    "sessions_by": {},
+    "projects": 1
+   },
+   "previous": {
+    "day": "2026-12-01",
+    "stats": {
+     "artefacts": 2,
+     "bytes": 75000,
+     "by_kind": {
+      "app": 1,
+      "data": 1
+     },
+     "by_subkind": {
+      "app.apk": 1,
+      "data.csv": 1
+     },
+     "by_made_by": {
+      "claude": 2
+     },
+     "commits": 1,
+     "commits_by": {
+      "claude": 1
+     },
+     "lines_added": 30,
+     "lines_removed": 3,
+     "files_touched": 1,
+     "sessions": 2,
+     "sessions_by": {
+      "claude": 1,
+      "codex": 1
+     },
+     "projects": 2
+    }
+   },
+   "average7": {
+    "artefacts": 0.43,
+    "bytes": 12000.0,
+    "commits": 0.43,
+    "lines_added": 8.57,
+    "lines_removed": 0.86,
+    "files_touched": 0.29,
+    "sessions": 0.43,
+    "projects": 0.57
+   },
+   "hourly": {
+    "claude": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "projects": [
+    {
+     "id": 1,
+     "name": "Mosswicket",
+     "summary": "",
+     "commits": 0,
+     "lines_added": 0,
+     "lines_removed": 0,
+     "files_touched": 0,
+     "artefacts": 1,
+     "devices": [
+      "Studio"
+     ],
+     "commit_subjects": [],
+     "thumbs": []
+    }
+   ],
+   "artefacts": [
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/banner.png",
+     "name": "banner.png",
+     "project": "Mosswicket",
+     "kind": "image",
+     "subkind": "banner",
+     "size": 5100,
+     "mtime": "2026-12-02T06:50:00Z",
+     "made_at": "2026-12-02T06:50:00Z",
+     "day": "2026-12-02",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 5,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    }
+   ],
+   "artefacts_total": 1,
+   "sessions": [],
+   "entries": [
+    {
+     "id": 5,
+     "day": "2026-12-02",
+     "at": "2026-12-02T11:10:00Z",
+     "title": "Gone and back",
+     "details": "",
+     "project": null,
+     "paths": [],
+     "by": "you"
+    },
+    {
+     "id": 1,
+     "day": "2026-12-02",
+     "at": "2026-12-02T07:30:00Z",
+     "title": "Painted the garden shed",
+     "details": "Three coats.",
+     "project": "Mosswicket",
+     "paths": [],
+     "by": "you"
+    }
+   ]
+  },
+  "/calendar?from=2026-10-01&to=2026-12-02": {
+   "from": "2026-10-01",
+   "to": "2026-12-02",
+   "days": [
+    {
+     "day": "2026-11-28",
+     "score": 1.0,
+     "level": 2,
+     "artefacts": 0,
+     "commits": 1,
+     "sessions": 0
+    },
+    {
+     "day": "2026-11-30",
+     "score": 8.0,
+     "level": 4,
+     "artefacts": 1,
+     "commits": 1,
+     "sessions": 1
+    },
+    {
+     "day": "2026-12-01",
+     "score": 11.0,
+     "level": 5,
+     "artefacts": 2,
+     "commits": 1,
+     "sessions": 2
+    },
+    {
+     "day": "2026-12-02",
+     "score": 2.0,
+     "level": 3,
+     "artefacts": 1,
+     "commits": 0,
+     "sessions": 0
+    }
+   ],
+   "streak": {
+    "current": 3,
+    "best": 3,
+    "last_active_day": "2026-12-02"
+   },
+   "weeks": [
+    {
+     "start": "2026-09-14",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-09-21",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-09-28",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-10-05",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-10-12",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-10-19",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-10-26",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-02",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-09",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-16",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-23",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-30",
+     "total": 4,
+     "by_kind": {
+      "video": 1,
+      "app": 1,
+      "data": 1,
+      "image": 1
+     }
+    }
+   ],
+   "totals": {
+    "artefacts": 4,
+    "commits": 3,
+    "sessions": 3,
+    "active_days": 4
+   }
+  },
+  "/calendar?from=2026-12-01&to=2026-12-01&kind=video": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "days": [],
+   "streak": {
+    "current": 3,
+    "best": 3,
+    "last_active_day": "2026-12-02"
+   },
+   "weeks": [
+    {
+     "start": "2026-09-14",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-09-21",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-09-28",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-10-05",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-10-12",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-10-19",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-10-26",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-02",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-09",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-16",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-23",
+     "total": 0,
+     "by_kind": {}
+    },
+    {
+     "start": "2026-11-30",
+     "total": 1,
+     "by_kind": {
+      "video": 1
+     }
+    }
+   ],
+   "totals": {
+    "artefacts": 0,
+    "commits": 0,
+    "sessions": 0,
+    "active_days": 0
+   }
+  },
+  "/changes": {
+   "totals": {
+    "added": 1,
+    "changed": 1,
+    "removed": 1
+   },
+   "previous_totals": {
+    "added": 4,
+    "changed": 0,
+    "removed": 0
+   },
+   "devices": [
+    {
+     "device_id": 1,
+     "device": "Studio",
+     "scan": {
+      "id": 5,
+      "device_id": 1,
+      "device": "Studio",
+      "trigger": "cli",
+      "started_at": "2026-12-02T07:00:00Z",
+      "finished_at": "2026-12-02T07:20:00Z",
+      "status": "done",
+      "counts": {
+       "seen": 0,
+       "added": 0,
+       "changed": 1,
+       "removed": 1,
+       "bytes_added": 0,
+       "commits": 0,
+       "sessions": 0
+      },
+      "error": null,
+      "baseline": false
+     },
+     "totals": {
+      "added": 0,
+      "changed": 1,
+      "removed": 1
+     },
+     "previous_totals": {
+      "added": 4,
+      "changed": 0,
+      "removed": 0
+     },
+     "projects": [
+      {
+       "project": "Mosswicket",
+       "added": [],
+       "changed": [
+        {
+         "id": 2,
+         "device_id": 1,
+         "device": "Studio",
+         "path": "~/Desktop/Mosswicket/banner.png",
+         "name": "banner.png",
+         "project": "Mosswicket",
+         "kind": "image",
+         "subkind": "banner",
+         "size": 5100,
+         "mtime": "2026-12-02T06:50:00Z",
+         "made_at": "2026-12-02T06:50:00Z",
+         "day": "2026-12-02",
+         "meta": {},
+         "has_thumb": false,
+         "has_strip": false,
+         "thumb_url": null,
+         "strip_url": null,
+         "made_by": "claude",
+         "made_by_evidence": "test",
+         "caption": null,
+         "copies": 0,
+         "first_scan_id": 3,
+         "last_scan_id": 5,
+         "removed": false,
+         "hidden": false,
+         "baseline": false
+        }
+       ],
+       "removed": []
+      },
+      {
+       "project": "Tidebook",
+       "added": [],
+       "changed": [],
+       "removed": [
+        {
+         "id": 5,
+         "device_id": 1,
+         "device": "Studio",
+         "path": "~/Desktop/Tidebook/notes.pdf",
+         "name": "notes.pdf",
+         "project": "Tidebook",
+         "kind": "document",
+         "subkind": "pdf",
+         "size": 5000,
+         "mtime": "2026-11-29T04:40:00Z",
+         "made_at": "2026-11-29T04:40:00Z",
+         "day": "2026-11-29",
+         "meta": {},
+         "has_thumb": false,
+         "has_strip": false,
+         "thumb_url": null,
+         "strip_url": null,
+         "made_by": "you",
+         "made_by_evidence": "test",
+         "caption": null,
+         "copies": 0,
+         "first_scan_id": 3,
+         "last_scan_id": 5,
+         "removed": true,
+         "hidden": false,
+         "baseline": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "device_id": 2,
+     "device": "Home Server",
+     "scan": {
+      "id": 4,
+      "device_id": 2,
+      "device": "Home Server",
+      "trigger": "button",
+      "started_at": "2026-12-01T06:30:00Z",
+      "finished_at": "2026-12-01T06:50:00Z",
+      "status": "done",
+      "counts": {
+       "seen": 0,
+       "added": 1,
+       "changed": 0,
+       "removed": 0,
+       "bytes_added": 5000,
+       "commits": 0,
+       "sessions": 1
+      },
+      "error": null,
+      "baseline": false
+     },
+     "totals": {
+      "added": 1,
+      "changed": 0,
+      "removed": 0
+     },
+     "previous_totals": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0
+     },
+     "projects": [
+      {
+       "project": "Harbour",
+       "added": [
+        {
+         "id": 6,
+         "device_id": 2,
+         "device": "Home Server",
+         "path": "~/Desktop/Harbour/server.log.csv",
+         "name": "server.log.csv",
+         "project": "Harbour",
+         "kind": "data",
+         "subkind": "csv",
+         "size": 5000,
+         "mtime": "2026-12-01T05:40:00Z",
+         "made_at": "2026-12-01T05:40:00Z",
+         "day": "2026-12-01",
+         "meta": {},
+         "has_thumb": false,
+         "has_strip": false,
+         "thumb_url": null,
+         "strip_url": null,
+         "made_by": "claude",
+         "made_by_evidence": "test",
+         "caption": null,
+         "copies": 0,
+         "first_scan_id": 4,
+         "last_scan_id": 4,
+         "removed": false,
+         "hidden": false,
+         "baseline": false
+        }
+       ],
+       "changed": [],
+       "removed": []
+      }
+     ]
+    }
+   ]
+  },
+  "/changes?scan=3": {
+   "totals": {
+    "added": 4,
+    "changed": 0,
+    "removed": 0
+   },
+   "previous_totals": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0
+   },
+   "devices": [
+    {
+     "device_id": 1,
+     "device": "Studio",
+     "scan": {
+      "id": 3,
+      "device_id": 1,
+      "device": "Studio",
+      "trigger": "cli",
+      "started_at": "2026-12-01T05:50:00Z",
+      "finished_at": "2026-12-01T06:10:00Z",
+      "status": "done",
+      "counts": {
+       "seen": 0,
+       "added": 4,
+       "changed": 0,
+       "removed": 0,
+       "bytes_added": 89000,
+       "commits": 3,
+       "sessions": 2
+      },
+      "error": null,
+      "baseline": false
+     },
+     "totals": {
+      "added": 4,
+      "changed": 0,
+      "removed": 0
+     },
+     "previous_totals": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0
+     },
+     "projects": [
+      {
+       "project": "Mosswicket",
+       "added": [
+        {
+         "id": 2,
+         "device_id": 1,
+         "device": "Studio",
+         "path": "~/Desktop/Mosswicket/banner.png",
+         "name": "banner.png",
+         "project": "Mosswicket",
+         "kind": "image",
+         "subkind": "banner",
+         "size": 5100,
+         "mtime": "2026-12-02T06:50:00Z",
+         "made_at": "2026-12-02T06:50:00Z",
+         "day": "2026-12-02",
+         "meta": {},
+         "has_thumb": false,
+         "has_strip": false,
+         "thumb_url": null,
+         "strip_url": null,
+         "made_by": "claude",
+         "made_by_evidence": "test",
+         "caption": null,
+         "copies": 0,
+         "first_scan_id": 3,
+         "last_scan_id": 5,
+         "removed": false,
+         "hidden": false,
+         "baseline": false
+        },
+        {
+         "id": 4,
+         "device_id": 1,
+         "device": "Studio",
+         "path": "~/Desktop/Mosswicket/app.apk",
+         "name": "app.apk",
+         "project": "Mosswicket",
+         "kind": "app",
+         "subkind": "apk",
+         "size": 70000,
+         "mtime": "2026-12-01T04:40:00Z",
+         "made_at": "2026-12-01T04:40:00Z",
+         "day": "2026-12-01",
+         "meta": {},
+         "has_thumb": false,
+         "has_strip": false,
+         "thumb_url": null,
+         "strip_url": null,
+         "made_by": "claude",
+         "made_by_evidence": "test",
+         "caption": null,
+         "copies": 0,
+         "first_scan_id": 3,
+         "last_scan_id": 3,
+         "removed": false,
+         "hidden": false,
+         "baseline": false
+        },
+        {
+         "id": 3,
+         "device_id": 1,
+         "device": "Studio",
+         "path": "~/Desktop/Mosswicket/launch.mp4",
+         "name": "launch.mp4",
+         "project": "Mosswicket",
+         "kind": "video",
+         "subkind": "mp4",
+         "size": 9000,
+         "mtime": "2026-11-30T04:40:00Z",
+         "made_at": "2026-11-30T04:40:00Z",
+         "day": "2026-11-30",
+         "meta": {},
+         "has_thumb": false,
+         "has_strip": false,
+         "thumb_url": null,
+         "strip_url": null,
+         "made_by": "codex",
+         "made_by_evidence": "test",
+         "caption": "The launch film",
+         "copies": 0,
+         "first_scan_id": 3,
+         "last_scan_id": 3,
+         "removed": false,
+         "hidden": false,
+         "baseline": false
+        }
+       ],
+       "changed": [],
+       "removed": []
+      },
+      {
+       "project": "Tidebook",
+       "added": [
+        {
+         "id": 5,
+         "device_id": 1,
+         "device": "Studio",
+         "path": "~/Desktop/Tidebook/notes.pdf",
+         "name": "notes.pdf",
+         "project": "Tidebook",
+         "kind": "document",
+         "subkind": "pdf",
+         "size": 5000,
+         "mtime": "2026-11-29T04:40:00Z",
+         "made_at": "2026-11-29T04:40:00Z",
+         "day": "2026-11-29",
+         "meta": {},
+         "has_thumb": false,
+         "has_strip": false,
+         "thumb_url": null,
+         "strip_url": null,
+         "made_by": "you",
+         "made_by_evidence": "test",
+         "caption": null,
+         "copies": 0,
+         "first_scan_id": 3,
+         "last_scan_id": 5,
+         "removed": true,
+         "hidden": false,
+         "baseline": false
+        }
+       ],
+       "changed": [],
+       "removed": []
+      }
+     ]
+    }
+   ]
+  },
+  "/changes?device=2": {
+   "totals": {
+    "added": 1,
+    "changed": 0,
+    "removed": 0
+   },
+   "previous_totals": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0
+   },
+   "devices": [
+    {
+     "device_id": 2,
+     "device": "Home Server",
+     "scan": {
+      "id": 4,
+      "device_id": 2,
+      "device": "Home Server",
+      "trigger": "button",
+      "started_at": "2026-12-01T06:30:00Z",
+      "finished_at": "2026-12-01T06:50:00Z",
+      "status": "done",
+      "counts": {
+       "seen": 0,
+       "added": 1,
+       "changed": 0,
+       "removed": 0,
+       "bytes_added": 5000,
+       "commits": 0,
+       "sessions": 1
+      },
+      "error": null,
+      "baseline": false
+     },
+     "totals": {
+      "added": 1,
+      "changed": 0,
+      "removed": 0
+     },
+     "previous_totals": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0
+     },
+     "projects": [
+      {
+       "project": "Harbour",
+       "added": [
+        {
+         "id": 6,
+         "device_id": 2,
+         "device": "Home Server",
+         "path": "~/Desktop/Harbour/server.log.csv",
+         "name": "server.log.csv",
+         "project": "Harbour",
+         "kind": "data",
+         "subkind": "csv",
+         "size": 5000,
+         "mtime": "2026-12-01T05:40:00Z",
+         "made_at": "2026-12-01T05:40:00Z",
+         "day": "2026-12-01",
+         "meta": {},
+         "has_thumb": false,
+         "has_strip": false,
+         "thumb_url": null,
+         "strip_url": null,
+         "made_by": "claude",
+         "made_by_evidence": "test",
+         "caption": null,
+         "copies": 0,
+         "first_scan_id": 4,
+         "last_scan_id": 4,
+         "removed": false,
+         "hidden": false,
+         "baseline": false
+        }
+       ],
+       "changed": [],
+       "removed": []
+      }
+     ]
+    }
+   ]
+  },
+  "/items/facets": {
+   "kinds": {
+    "app": 1,
+    "data": 1,
+    "image": 2,
+    "video": 1
+   },
+   "subkinds": {
+    "app.apk": 1,
+    "data.csv": 1,
+    "image.banner": 2,
+    "video.mp4": 1
+   },
+   "made_by": {
+    "claude": 4,
+    "codex": 1
+   },
+   "projects": [
+    "Harbour",
+    "Mosswicket"
+   ],
+   "devices": [
+    {
+     "id": 1,
+     "name": "Studio"
+    },
+    {
+     "id": 2,
+     "name": "Home Server"
+    }
+   ]
+  },
+  "/items": {
+   "items": [
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/banner.png",
+     "name": "banner.png",
+     "project": "Mosswicket",
+     "kind": "image",
+     "subkind": "banner",
+     "size": 5100,
+     "mtime": "2026-12-02T06:50:00Z",
+     "made_at": "2026-12-02T06:50:00Z",
+     "day": "2026-12-02",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 5,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 6,
+     "device_id": 2,
+     "device": "Home Server",
+     "path": "~/Desktop/Harbour/server.log.csv",
+     "name": "server.log.csv",
+     "project": "Harbour",
+     "kind": "data",
+     "subkind": "csv",
+     "size": 5000,
+     "mtime": "2026-12-01T05:40:00Z",
+     "made_at": "2026-12-01T05:40:00Z",
+     "day": "2026-12-01",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 4,
+     "last_scan_id": 4,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 4,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/app.apk",
+     "name": "app.apk",
+     "project": "Mosswicket",
+     "kind": "app",
+     "subkind": "apk",
+     "size": 70000,
+     "mtime": "2026-12-01T04:40:00Z",
+     "made_at": "2026-12-01T04:40:00Z",
+     "day": "2026-12-01",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 3,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/launch.mp4",
+     "name": "launch.mp4",
+     "project": "Mosswicket",
+     "kind": "video",
+     "subkind": "mp4",
+     "size": 9000,
+     "mtime": "2026-11-30T04:40:00Z",
+     "made_at": "2026-11-30T04:40:00Z",
+     "day": "2026-11-30",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "codex",
+     "made_by_evidence": "test",
+     "caption": "The launch film",
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 1,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/old.png",
+     "name": "old.png",
+     "project": "Mosswicket",
+     "kind": "image",
+     "subkind": "banner",
+     "size": 5000,
+     "mtime": "2026-10-22T04:40:00Z",
+     "made_at": "2026-10-22T04:40:00Z",
+     "day": "2026-10-22",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 1,
+     "last_scan_id": 1,
+     "removed": false,
+     "hidden": false,
+     "baseline": true
+    }
+   ],
+   "next_cursor": null,
+   "total": 5
+  },
+  "/items?limit=2": {
+   "items": [
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/banner.png",
+     "name": "banner.png",
+     "project": "Mosswicket",
+     "kind": "image",
+     "subkind": "banner",
+     "size": 5100,
+     "mtime": "2026-12-02T06:50:00Z",
+     "made_at": "2026-12-02T06:50:00Z",
+     "day": "2026-12-02",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 5,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 6,
+     "device_id": 2,
+     "device": "Home Server",
+     "path": "~/Desktop/Harbour/server.log.csv",
+     "name": "server.log.csv",
+     "project": "Harbour",
+     "kind": "data",
+     "subkind": "csv",
+     "size": 5000,
+     "mtime": "2026-12-01T05:40:00Z",
+     "made_at": "2026-12-01T05:40:00Z",
+     "day": "2026-12-01",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 4,
+     "last_scan_id": 4,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    }
+   ],
+   "next_cursor": "MTc5NjEwMzYwMC4wMTk5OTg2OjY=",
+   "total": 5
+  },
+  "/items?kind=image": {
+   "items": [
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/banner.png",
+     "name": "banner.png",
+     "project": "Mosswicket",
+     "kind": "image",
+     "subkind": "banner",
+     "size": 5100,
+     "mtime": "2026-12-02T06:50:00Z",
+     "made_at": "2026-12-02T06:50:00Z",
+     "day": "2026-12-02",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 5,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 1,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/old.png",
+     "name": "old.png",
+     "project": "Mosswicket",
+     "kind": "image",
+     "subkind": "banner",
+     "size": 5000,
+     "mtime": "2026-10-22T04:40:00Z",
+     "made_at": "2026-10-22T04:40:00Z",
+     "day": "2026-10-22",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 1,
+     "last_scan_id": 1,
+     "removed": false,
+     "hidden": false,
+     "baseline": true
+    }
+   ],
+   "next_cursor": null,
+   "total": 2
+  },
+  "/items?from=2026-11-29&to=2026-11-30": {
+   "items": [
+    {
+     "id": 3,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/launch.mp4",
+     "name": "launch.mp4",
+     "project": "Mosswicket",
+     "kind": "video",
+     "subkind": "mp4",
+     "size": 9000,
+     "mtime": "2026-11-30T04:40:00Z",
+     "made_at": "2026-11-30T04:40:00Z",
+     "day": "2026-11-30",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "codex",
+     "made_by_evidence": "test",
+     "caption": "The launch film",
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    }
+   ],
+   "next_cursor": null,
+   "total": 1
+  },
+  "/items?from=2026-12-02": {
+   "items": [
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/banner.png",
+     "name": "banner.png",
+     "project": "Mosswicket",
+     "kind": "image",
+     "subkind": "banner",
+     "size": 5100,
+     "mtime": "2026-12-02T06:50:00Z",
+     "made_at": "2026-12-02T06:50:00Z",
+     "day": "2026-12-02",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 5,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    }
+   ],
+   "next_cursor": null,
+   "total": 1
+  },
+  "/items?day=2026-12-01": {
+   "items": [
+    {
+     "id": 6,
+     "device_id": 2,
+     "device": "Home Server",
+     "path": "~/Desktop/Harbour/server.log.csv",
+     "name": "server.log.csv",
+     "project": "Harbour",
+     "kind": "data",
+     "subkind": "csv",
+     "size": 5000,
+     "mtime": "2026-12-01T05:40:00Z",
+     "made_at": "2026-12-01T05:40:00Z",
+     "day": "2026-12-01",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 4,
+     "last_scan_id": 4,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 4,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/app.apk",
+     "name": "app.apk",
+     "project": "Mosswicket",
+     "kind": "app",
+     "subkind": "apk",
+     "size": 70000,
+     "mtime": "2026-12-01T04:40:00Z",
+     "made_at": "2026-12-01T04:40:00Z",
+     "day": "2026-12-01",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    }
+   ],
+   "next_cursor": null,
+   "total": 2
+  },
+  "/items?q=launch&removed=all&hidden=all": {
+   "items": [
+    {
+     "id": 3,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/launch.mp4",
+     "name": "launch.mp4",
+     "project": "Mosswicket",
+     "kind": "video",
+     "subkind": "mp4",
+     "size": 9000,
+     "mtime": "2026-11-30T04:40:00Z",
+     "made_at": "2026-11-30T04:40:00Z",
+     "day": "2026-11-30",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "codex",
+     "made_by_evidence": "test",
+     "caption": "The launch film",
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    }
+   ],
+   "next_cursor": null,
+   "total": 1
+  },
+  "/items/3": {
+   "item": {
+    "id": 3,
+    "device_id": 1,
+    "device": "Studio",
+    "path": "~/Desktop/Mosswicket/launch.mp4",
+    "name": "launch.mp4",
+    "project": "Mosswicket",
+    "kind": "video",
+    "subkind": "mp4",
+    "size": 9000,
+    "mtime": "2026-11-30T04:40:00Z",
+    "made_at": "2026-11-30T04:40:00Z",
+    "day": "2026-11-30",
+    "meta": {},
+    "has_thumb": false,
+    "has_strip": false,
+    "thumb_url": null,
+    "strip_url": null,
+    "made_by": "codex",
+    "made_by_evidence": "test",
+    "caption": "The launch film",
+    "copies": 0,
+    "first_scan_id": 3,
+    "last_scan_id": 3,
+    "removed": false,
+    "hidden": false,
+    "baseline": false,
+    "session": null,
+    "first_seen": "2026-12-01T05:50:00Z",
+    "last_seen": "2026-12-01T06:10:00Z",
+    "copy_paths": []
+   }
+  },
+  "/projects": {
+   "projects": [
+    {
+     "id": 1,
+     "name": "Mosswicket",
+     "devices": [
+      "Studio"
+     ],
+     "device_ids": [
+      1
+     ],
+     "is_git": true,
+     "branch": "main",
+     "paths": [
+      "~/Desktop/Mosswicket"
+     ],
+     "first_seen": "2026-12-01T05:00:00Z",
+     "last_active": "2026-12-02T06:50:00Z",
+     "totals": {
+      "artefacts": 4,
+      "commits": 3,
+      "sessions": 2,
+      "lines_added": 60,
+      "lines_removed": 6,
+      "files_touched": 2
+     },
+     "sparkline": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      2,
+      1
+     ],
+     "uncommitted": null
+    },
+    {
+     "id": 3,
+     "name": "Harbour",
+     "devices": [
+      "Home Server"
+     ],
+     "device_ids": [
+      2
+     ],
+     "is_git": false,
+     "branch": null,
+     "paths": [
+      "~/Harbour"
+     ],
+     "first_seen": "2026-12-01T06:40:00Z",
+     "last_active": "2026-12-01T06:10:00Z",
+     "totals": {
+      "artefacts": 1,
+      "commits": 0,
+      "sessions": 1,
+      "lines_added": 0,
+      "lines_removed": 0,
+      "files_touched": 0
+     },
+     "sparkline": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "uncommitted": null
+    },
+    {
+     "id": 2,
+     "name": "Tidebook",
+     "devices": [
+      "Studio"
+     ],
+     "device_ids": [
+      1
+     ],
+     "is_git": false,
+     "branch": null,
+     "paths": [
+      "~/Desktop/Tidebook"
+     ],
+     "first_seen": "2026-12-01T06:00:00Z",
+     "last_active": "2026-11-29T04:40:00Z",
+     "totals": {
+      "artefacts": 0,
+      "commits": 0,
+      "sessions": 0,
+      "lines_added": 0,
+      "lines_removed": 0,
+      "files_touched": 0
+     },
+     "sparkline": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "uncommitted": null
+    }
+   ]
+  },
+  "/projects?q=moss": {
+   "projects": [
+    {
+     "id": 1,
+     "name": "Mosswicket",
+     "devices": [
+      "Studio"
+     ],
+     "device_ids": [
+      1
+     ],
+     "is_git": true,
+     "branch": "main",
+     "paths": [
+      "~/Desktop/Mosswicket"
+     ],
+     "first_seen": "2026-12-01T05:00:00Z",
+     "last_active": "2026-12-02T06:50:00Z",
+     "totals": {
+      "artefacts": 4,
+      "commits": 3,
+      "sessions": 2,
+      "lines_added": 60,
+      "lines_removed": 6,
+      "files_touched": 2
+     },
+     "sparkline": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      2,
+      1
+     ],
+     "uncommitted": null
+    }
+   ]
+  },
+  "/projects/Mosswicket?days=3650": {
+   "project": {
+    "id": 1,
+    "name": "Mosswicket",
+    "devices": [
+     "Studio"
+    ],
+    "device_ids": [
+     1
+    ],
+    "is_git": true,
+    "branch": "main",
+    "paths": [
+     "~/Desktop/Mosswicket"
+    ],
+    "first_seen": "2026-12-01T05:00:00Z",
+    "last_active": "2026-12-02T06:50:00Z",
+    "totals": {
+     "artefacts": 4,
+     "commits": 3,
+     "sessions": 2,
+     "lines_added": 60,
+     "lines_removed": 6,
+     "files_touched": 2
+    },
+    "sparkline": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     2,
+     1
+    ],
+    "uncommitted": null
+   },
+   "days": [
+    {
+     "day": "2026-12-02",
+     "summary": "",
+     "commits": 0,
+     "lines_added": 0,
+     "lines_removed": 0,
+     "files_touched": 0,
+     "artefacts": 1
+    },
+    {
+     "day": "2026-12-01",
+     "summary": "",
+     "commits": 1,
+     "lines_added": 30,
+     "lines_removed": 3,
+     "files_touched": 1,
+     "artefacts": 1
+    },
+    {
+     "day": "2026-11-30",
+     "summary": "",
+     "commits": 1,
+     "lines_added": 20,
+     "lines_removed": 2,
+     "files_touched": 1,
+     "artefacts": 1
+    },
+    {
+     "day": "2026-11-28",
+     "summary": "",
+     "commits": 1,
+     "lines_added": 10,
+     "lines_removed": 1,
+     "files_touched": 0,
+     "artefacts": 0
+    }
+   ],
+   "commits": [
+    {
+     "sha": "0000000000000000000000000000000000000003",
+     "device_id": 1,
+     "project": "Mosswicket",
+     "at": "2026-12-01T04:40:00Z",
+     "day": "2026-12-01",
+     "subject": "Commit 3",
+     "body": "",
+     "author_kind": "claude",
+     "files": 2,
+     "insertions": 30,
+     "deletions": 3
+    },
+    {
+     "sha": "0000000000000000000000000000000000000002",
+     "device_id": 1,
+     "project": "Mosswicket",
+     "at": "2026-11-30T04:40:00Z",
+     "day": "2026-11-30",
+     "subject": "Commit 2",
+     "body": "",
+     "author_kind": "you",
+     "files": 2,
+     "insertions": 20,
+     "deletions": 2
+    },
+    {
+     "sha": "0000000000000000000000000000000000000001",
+     "device_id": 1,
+     "project": "Mosswicket",
+     "at": "2026-11-28T04:40:00Z",
+     "day": "2026-11-28",
+     "subject": "Commit 1",
+     "body": "",
+     "author_kind": "claude",
+     "files": 2,
+     "insertions": 10,
+     "deletions": 1
+    }
+   ],
+   "artefacts": [
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/banner.png",
+     "name": "banner.png",
+     "project": "Mosswicket",
+     "kind": "image",
+     "subkind": "banner",
+     "size": 5100,
+     "mtime": "2026-12-02T06:50:00Z",
+     "made_at": "2026-12-02T06:50:00Z",
+     "day": "2026-12-02",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 5,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 4,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/app.apk",
+     "name": "app.apk",
+     "project": "Mosswicket",
+     "kind": "app",
+     "subkind": "apk",
+     "size": 70000,
+     "mtime": "2026-12-01T04:40:00Z",
+     "made_at": "2026-12-01T04:40:00Z",
+     "day": "2026-12-01",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 3,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/launch.mp4",
+     "name": "launch.mp4",
+     "project": "Mosswicket",
+     "kind": "video",
+     "subkind": "mp4",
+     "size": 9000,
+     "mtime": "2026-11-30T04:40:00Z",
+     "made_at": "2026-11-30T04:40:00Z",
+     "day": "2026-11-30",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "codex",
+     "made_by_evidence": "test",
+     "caption": "The launch film",
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    },
+    {
+     "id": 1,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/old.png",
+     "name": "old.png",
+     "project": "Mosswicket",
+     "kind": "image",
+     "subkind": "banner",
+     "size": 5000,
+     "mtime": "2026-10-22T04:40:00Z",
+     "made_at": "2026-10-22T04:40:00Z",
+     "day": "2026-10-22",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "claude",
+     "made_by_evidence": "test",
+     "caption": null,
+     "copies": 0,
+     "first_scan_id": 1,
+     "last_scan_id": 1,
+     "removed": false,
+     "hidden": false,
+     "baseline": true
+    }
+   ],
+   "sessions": [
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "agent": "codex",
+     "session_key": "a2",
+     "cwd": "~/Desktop/Mosswicket",
+     "project": "Mosswicket",
+     "started_at": "2026-12-01T04:40:00Z",
+     "ended_at": "2026-12-01T05:10:00Z",
+     "day": "2026-12-01",
+     "title": "Session a2",
+     "prompts": 4,
+     "files_written": [],
+     "tokens": 1000
+    },
+    {
+     "id": 1,
+     "device_id": 1,
+     "device": "Studio",
+     "agent": "claude",
+     "session_key": "a1",
+     "cwd": "~/Desktop/Mosswicket",
+     "project": "Mosswicket",
+     "started_at": "2026-11-30T04:40:00Z",
+     "ended_at": "2026-11-30T05:10:00Z",
+     "day": "2026-11-30",
+     "title": "Session a1",
+     "prompts": 4,
+     "files_written": [],
+     "tokens": 1000
+    }
+   ]
+  },
+  "/sessions": {
+   "sessions": [
+    {
+     "id": 3,
+     "device_id": 2,
+     "device": "Home Server",
+     "agent": "claude",
+     "session_key": "b1",
+     "cwd": "~/Desktop/Harbour",
+     "project": "Harbour",
+     "started_at": "2026-12-01T05:40:00Z",
+     "ended_at": "2026-12-01T06:10:00Z",
+     "day": "2026-12-01",
+     "title": "Session b1",
+     "prompts": 4,
+     "files_written": [],
+     "tokens": 1000
+    },
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "agent": "codex",
+     "session_key": "a2",
+     "cwd": "~/Desktop/Mosswicket",
+     "project": "Mosswicket",
+     "started_at": "2026-12-01T04:40:00Z",
+     "ended_at": "2026-12-01T05:10:00Z",
+     "day": "2026-12-01",
+     "title": "Session a2",
+     "prompts": 4,
+     "files_written": [],
+     "tokens": 1000
+    },
+    {
+     "id": 1,
+     "device_id": 1,
+     "device": "Studio",
+     "agent": "claude",
+     "session_key": "a1",
+     "cwd": "~/Desktop/Mosswicket",
+     "project": "Mosswicket",
+     "started_at": "2026-11-30T04:40:00Z",
+     "ended_at": "2026-11-30T05:10:00Z",
+     "day": "2026-11-30",
+     "title": "Session a1",
+     "prompts": 4,
+     "files_written": [],
+     "tokens": 1000
+    }
+   ]
+  },
+  "/sessions?from=2026-12-01&to=2026-12-01": {
+   "sessions": [
+    {
+     "id": 3,
+     "device_id": 2,
+     "device": "Home Server",
+     "agent": "claude",
+     "session_key": "b1",
+     "cwd": "~/Desktop/Harbour",
+     "project": "Harbour",
+     "started_at": "2026-12-01T05:40:00Z",
+     "ended_at": "2026-12-01T06:10:00Z",
+     "day": "2026-12-01",
+     "title": "Session b1",
+     "prompts": 4,
+     "files_written": [],
+     "tokens": 1000
+    },
+    {
+     "id": 2,
+     "device_id": 1,
+     "device": "Studio",
+     "agent": "codex",
+     "session_key": "a2",
+     "cwd": "~/Desktop/Mosswicket",
+     "project": "Mosswicket",
+     "started_at": "2026-12-01T04:40:00Z",
+     "ended_at": "2026-12-01T05:10:00Z",
+     "day": "2026-12-01",
+     "title": "Session a2",
+     "prompts": 4,
+     "files_written": [],
+     "tokens": 1000
+    }
+   ]
+  },
+  "/agents/summary?days=366": {
+   "days": 366,
+   "agents": {
+    "claude": {
+     "sessions": 2,
+     "prompts": 8,
+     "files_written": 0,
+     "tokens": 2000,
+     "commits": 2,
+     "artefacts": 3
+    },
+    "codex": {
+     "sessions": 1,
+     "prompts": 4,
+     "files_written": 0,
+     "tokens": 1000,
+     "commits": 0,
+     "artefacts": 1
+    },
+    "you": {
+     "sessions": 0,
+     "prompts": 0,
+     "files_written": 0,
+     "tokens": 0,
+     "commits": 1,
+     "artefacts": 0
+    }
+   },
+   "by_day": [
+    {
+     "day": "2026-11-30",
+     "claude": 1
+    },
+    {
+     "day": "2026-12-01",
+     "codex": 1,
+     "claude": 1
+    }
+   ]
+  },
+  "/entries": {
+   "entries": [
+    {
+     "id": 5,
+     "day": "2026-12-02",
+     "at": "2026-12-02T11:10:00Z",
+     "title": "Gone and back",
+     "details": "",
+     "project": null,
+     "paths": [],
+     "by": "you"
+    },
+    {
+     "id": 2,
+     "day": "2026-12-01",
+     "at": "2026-12-02T07:40:00Z",
+     "title": "Built the harbour map",
+     "details": "",
+     "project": null,
+     "paths": [
+      "~/Harbour/map.svg"
+     ],
+     "by": "Desk agent"
+    },
+    {
+     "id": 1,
+     "day": "2026-12-02",
+     "at": "2026-12-02T07:30:00Z",
+     "title": "Painted the garden shed",
+     "details": "Three coats.",
+     "project": "Mosswicket",
+     "paths": [],
+     "by": "you"
+    }
+   ]
+  },
+  "/entries?from=2026-12-01&to=2026-12-01": {
+   "entries": [
+    {
+     "id": 2,
+     "day": "2026-12-01",
+     "at": "2026-12-02T07:40:00Z",
+     "title": "Built the harbour map",
+     "details": "",
+     "project": null,
+     "paths": [
+      "~/Harbour/map.svg"
+     ],
+     "by": "Desk agent"
+    }
+   ]
+  },
+  "/entries?day=2026-12-02&limit=1": {
+   "entries": [
+    {
+     "id": 5,
+     "day": "2026-12-02",
+     "at": "2026-12-02T11:10:00Z",
+     "title": "Gone and back",
+     "details": "",
+     "project": null,
+     "paths": [],
+     "by": "you"
+    }
+   ]
+  },
+  "/search?q=launch": {
+   "days": [],
+   "projects": [],
+   "items": [
+    {
+     "id": 3,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/launch.mp4",
+     "name": "launch.mp4",
+     "project": "Mosswicket",
+     "kind": "video",
+     "subkind": "mp4",
+     "size": 9000,
+     "mtime": "2026-11-30T04:40:00Z",
+     "made_at": "2026-11-30T04:40:00Z",
+     "day": "2026-11-30",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "codex",
+     "made_by_evidence": "test",
+     "caption": "The launch film",
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false
+    }
+   ]
+  },
+  "/search?q=shed": {
+   "days": [
+    {
+     "day": "2026-12-02",
+     "headline": "1 banner"
+    }
+   ],
+   "projects": [],
+   "items": []
+  },
+  "/digest?from=2026-11-28&to=2026-12-02": {
+   "schema": "daytrail.digest/1",
+   "app": "daytrail",
+   "version": "0.1.0",
+   "generated_at": "2026-12-02T13:40:00Z",
+   "server": "http://testserver",
+   "tz": "UTC",
+   "from": "2026-11-28",
+   "to": "2026-12-02",
+   "about": "Daytrail's digest: what was made on each day on the owner's computers, written for content tools. Stories are generated only from the facts in the same day.",
+   "fields": {
+    "days[].story": "short markdown story of the day",
+    "days[].highlights": "one-line highlights",
+    "days[].stats.by_kind": "artefact counts per kind (video, image, app, document, …)",
+    "days[].stats.by_subkind": "artefact counts per kind.subkind (image.banner, app.apk, …)",
+    "days[].stats.by_made_by": "artefact counts per maker (you, claude, codex, gemini, agy, opencode, unknown)",
+    "days[].notable[]": "the artefacts worth posting about; thumb_url is an absolute, signed link that needs no login",
+    "days[].notable[].version": "app version, when known",
+    "days[].notable[].duration": "video length in seconds, when known"
+   },
+   "days": [
+    {
+     "day": "2026-11-28",
+     "headline": "1 commit",
+     "story": "The Mosswicket commit log includes “Commit 1”.",
+     "highlights": [],
+     "model": "template",
+     "stats": {
+      "artefacts": 0,
+      "bytes": 0,
+      "by_kind": {},
+      "by_subkind": {},
+      "by_made_by": {},
+      "commits": 1,
+      "lines_added": 10,
+      "lines_removed": 1,
+      "sessions": 0,
+      "projects": 1
+     },
+     "projects": [
+      {
+       "name": "Mosswicket",
+       "summary": "",
+       "commits": 1,
+       "artefacts": 0,
+       "lines_added": 10,
+       "lines_removed": 1
+      }
+     ],
+     "notable": [],
+     "commits": [
+      {
+       "project": "Mosswicket",
+       "subject": "Commit 1",
+       "author_kind": "claude"
+      }
+     ],
+     "sessions": [],
+     "entries": []
+    },
+    {
+     "day": "2026-11-30",
+     "headline": "1 video and 1 commit",
+     "story": "In Mosswicket, Codex made launch.mp4. The commit log includes “Commit 2”.\n\nClaude Code worked in Mosswicket on “Session a1”.",
+     "highlights": [
+      "launch.mp4"
+     ],
+     "model": "template",
+     "stats": {
+      "artefacts": 1,
+      "bytes": 9000,
+      "by_kind": {
+       "video": 1
+      },
+      "by_subkind": {
+       "video.mp4": 1
+      },
+      "by_made_by": {
+       "codex": 1
+      },
+      "commits": 1,
+      "lines_added": 20,
+      "lines_removed": 2,
+      "sessions": 1,
+      "projects": 1
+     },
+     "projects": [
+      {
+       "name": "Mosswicket",
+       "summary": "",
+       "commits": 1,
+       "artefacts": 1,
+       "lines_added": 20,
+       "lines_removed": 2
+      }
+     ],
+     "notable": [
+      {
+       "id": 3,
+       "name": "launch.mp4",
+       "kind": "video",
+       "subkind": "mp4",
+       "project": "Mosswicket",
+       "made_by": "codex",
+       "meta": {},
+       "thumb_url": null,
+       "caption": "The launch film",
+       "version": null,
+       "duration": null,
+       "size": 9000
+      }
+     ],
+     "commits": [
+      {
+       "project": "Mosswicket",
+       "subject": "Commit 2",
+       "author_kind": "you"
+      }
+     ],
+     "sessions": [
+      {
+       "agent": "claude",
+       "project": "Mosswicket",
+       "title": "Session a1"
+      }
+     ],
+     "entries": []
+    },
+    {
+     "day": "2026-12-01",
+     "headline": "1 APK, 1 data file and 1 commit",
+     "story": "In Mosswicket, Claude Code made app.apk. The commit log includes “Commit 3”.\n\nIn Harbour, Claude Code made server.log.csv.\n\nClaude Code worked in Harbour on “Session b1”.\n\nDesk agent logged “Built the harbour map”.",
+     "highlights": [
+      "app.apk",
+      "server.log.csv"
+     ],
+     "model": "template",
+     "stats": {
+      "artefacts": 2,
+      "bytes": 75000,
+      "by_kind": {
+       "app": 1,
+       "data": 1
+      },
+      "by_subkind": {
+       "app.apk": 1,
+       "data.csv": 1
+      },
+      "by_made_by": {
+       "claude": 2
+      },
+      "commits": 1,
+      "lines_added": 30,
+      "lines_removed": 3,
+      "sessions": 2,
+      "projects": 2
+     },
+     "projects": [
+      {
+       "name": "Mosswicket",
+       "summary": "",
+       "commits": 1,
+       "artefacts": 1,
+       "lines_added": 30,
+       "lines_removed": 3
+      },
+      {
+       "name": "Harbour",
+       "summary": "",
+       "commits": 0,
+       "artefacts": 1,
+       "lines_added": 0,
+       "lines_removed": 0
+      }
+     ],
+     "notable": [
+      {
+       "id": 4,
+       "name": "app.apk",
+       "kind": "app",
+       "subkind": "apk",
+       "project": "Mosswicket",
+       "made_by": "claude",
+       "meta": {},
+       "thumb_url": null,
+       "caption": null,
+       "version": null,
+       "duration": null,
+       "size": 70000
+      },
+      {
+       "id": 6,
+       "name": "server.log.csv",
+       "kind": "data",
+       "subkind": "csv",
+       "project": "Harbour",
+       "made_by": "claude",
+       "meta": {},
+       "thumb_url": null,
+       "caption": null,
+       "version": null,
+       "duration": null,
+       "size": 5000
+      }
+     ],
+     "commits": [
+      {
+       "project": "Mosswicket",
+       "subject": "Commit 3",
+       "author_kind": "claude"
+      }
+     ],
+     "sessions": [
+      {
+       "agent": "claude",
+       "project": "Harbour",
+       "title": "Session b1"
+      },
+      {
+       "agent": "codex",
+       "project": "Mosswicket",
+       "title": "Session a2"
+      }
+     ],
+     "entries": [
+      {
+       "title": "Built the harbour map",
+       "details": "",
+       "project": null,
+       "by": "Desk agent"
+      }
+     ]
+    },
+    {
+     "day": "2026-12-02",
+     "headline": "1 banner",
+     "story": "In Mosswicket, Claude Code made banner.png.\n\nYou logged “Gone and back”.\n\nYou logged “Painted the garden shed”.",
+     "highlights": [
+      "banner.png"
+     ],
+     "model": "template",
+     "stats": {
+      "artefacts": 1,
+      "bytes": 5100,
+      "by_kind": {
+       "image": 1
+      },
+      "by_subkind": {
+       "image.banner": 1
+      },
+      "by_made_by": {
+       "claude": 1
+      },
+      "commits": 0,
+      "lines_added": 0,
+      "lines_removed": 0,
+      "sessions": 0,
+      "projects": 1
+     },
+     "projects": [
+      {
+       "name": "Mosswicket",
+       "summary": "",
+       "commits": 0,
+       "artefacts": 1,
+       "lines_added": 0,
+       "lines_removed": 0
+      }
+     ],
+     "notable": [
+      {
+       "id": 2,
+       "name": "banner.png",
+       "kind": "image",
+       "subkind": "banner",
+       "project": "Mosswicket",
+       "made_by": "claude",
+       "meta": {},
+       "thumb_url": null,
+       "caption": null,
+       "version": null,
+       "duration": null,
+       "size": 5100
+      }
+     ],
+     "commits": [],
+     "sessions": [],
+     "entries": [
+      {
+       "title": "Gone and back",
+       "details": "",
+       "project": null,
+       "by": "you"
+      },
+      {
+       "title": "Painted the garden shed",
+       "details": "Three coats.",
+       "project": "Mosswicket",
+       "by": "you"
+      }
+     ]
+    }
+   ]
+  },
+  "/activity": {
+   "activity": [
+    {
+     "id": 22,
+     "at": "2026-12-02T11:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "undo",
+     "target": "Gone and back",
+     "detail": {
+      "undid": "entry.delete",
+      "activity": 21
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 21,
+     "at": "2026-12-02T11:20:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.delete",
+     "target": "Gone and back",
+     "detail": {
+      "day": "2026-12-02"
+     },
+     "can_undo": false,
+     "undone": true
+    },
+    {
+     "id": 20,
+     "at": "2026-12-02T11:10:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.add",
+     "target": "Gone and back",
+     "detail": {
+      "day": "2026-12-02",
+      "by": "you"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 19,
+     "at": "2026-12-02T11:00:00Z",
+     "who": "Desk agent",
+     "via": "api",
+     "action": "undo",
+     "target": "Tested the spare",
+     "detail": {
+      "undid": "entry.add",
+      "activity": 18
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 18,
+     "at": "2026-12-02T10:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.add",
+     "target": "Tested the spare",
+     "detail": {
+      "day": "2026-12-02",
+      "by": "you"
+     },
+     "can_undo": false,
+     "undone": true
+    },
+    {
+     "id": 17,
+     "at": "2026-12-02T10:30:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "device.delete",
+     "target": "Spare",
+     "detail": {},
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 16,
+     "at": "2026-12-02T09:50:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "device.add",
+     "target": "Spare",
+     "detail": {
+      "device": 3
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 15,
+     "at": "2026-12-02T09:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "settings.update",
+     "target": "settings",
+     "detail": {
+      "ai_enabled": false
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 14,
+     "at": "2026-12-02T09:30:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "device.key",
+     "target": "Studio",
+     "detail": {},
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 13,
+     "at": "2026-12-02T09:20:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "device.update",
+     "target": "Studio Mac",
+     "detail": {
+      "name": "Studio",
+      "auto_every_hours": 6.0
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 12,
+     "at": "2026-12-02T09:10:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "undo",
+     "target": "app.apk",
+     "detail": {
+      "undid": "item.hide",
+      "activity": 11
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 11,
+     "at": "2026-12-02T08:50:00Z",
+     "who": "Desk agent",
+     "via": "api",
+     "action": "item.hide",
+     "target": "app.apk",
+     "detail": {
+      "hidden": 1
+     },
+     "can_undo": false,
+     "undone": true
+    },
+    {
+     "id": 10,
+     "at": "2026-12-02T08:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "item.caption",
+     "target": "launch.mp4",
+     "detail": {
+      "caption": "The launch film"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 9,
+     "at": "2026-12-02T08:20:00Z",
+     "who": "Desk agent",
+     "via": "api",
+     "action": "entry.update",
+     "target": "Built the harbour map",
+     "detail": {
+      "day": "2026-12-01"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 8,
+     "at": "2026-12-02T08:10:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.delete",
+     "target": "A line written by mistake",
+     "detail": {
+      "day": "2026-12-02"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 7,
+     "at": "2026-12-02T08:00:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.update",
+     "target": "Painted the shed",
+     "detail": {
+      "title": "Painted the garden shed"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 6,
+     "at": "2026-12-02T07:50:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.add",
+     "target": "A line written by mistake",
+     "detail": {
+      "day": "2026-12-02",
+      "by": "you"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 5,
+     "at": "2026-12-02T07:40:00Z",
+     "who": "Desk agent",
+     "via": "api",
+     "action": "entry.add",
+     "target": "Built the harbour map",
+     "detail": {
+      "day": "2026-11-30",
+      "by": "Desk agent"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 4,
+     "at": "2026-12-02T07:30:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.add",
+     "target": "Painted the shed",
+     "detail": {
+      "day": "2026-12-02",
+      "by": "you"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 3,
+     "at": "2026-12-01T06:20:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "scan.request",
+     "target": "Studio Mac, Home Server",
+     "detail": {
+      "devices": [
+       1,
+       2
+      ]
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 2,
+     "at": "2026-12-01T04:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "device.add",
+     "target": "Home Server",
+     "detail": {
+      "device": 2
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 1,
+     "at": "2026-12-01T04:30:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "device.add",
+     "target": "Studio Mac",
+     "detail": {
+      "device": 1
+     },
+     "can_undo": false,
+     "undone": false
+    }
+   ]
+  },
+  "/activity?limit=5": {
+   "activity": [
+    {
+     "id": 22,
+     "at": "2026-12-02T11:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "undo",
+     "target": "Gone and back",
+     "detail": {
+      "undid": "entry.delete",
+      "activity": 21
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 21,
+     "at": "2026-12-02T11:20:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.delete",
+     "target": "Gone and back",
+     "detail": {
+      "day": "2026-12-02"
+     },
+     "can_undo": false,
+     "undone": true
+    },
+    {
+     "id": 20,
+     "at": "2026-12-02T11:10:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.add",
+     "target": "Gone and back",
+     "detail": {
+      "day": "2026-12-02",
+      "by": "you"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 19,
+     "at": "2026-12-02T11:00:00Z",
+     "who": "Desk agent",
+     "via": "api",
+     "action": "undo",
+     "target": "Tested the spare",
+     "detail": {
+      "undid": "entry.add",
+      "activity": 18
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 18,
+     "at": "2026-12-02T10:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.add",
+     "target": "Tested the spare",
+     "detail": {
+      "day": "2026-12-02",
+      "by": "you"
+     },
+     "can_undo": false,
+     "undone": true
+    }
+   ]
+  },
+  "/activity?limit=5&before=12": {
+   "activity": [
+    {
+     "id": 11,
+     "at": "2026-12-02T08:50:00Z",
+     "who": "Desk agent",
+     "via": "api",
+     "action": "item.hide",
+     "target": "app.apk",
+     "detail": {
+      "hidden": 1
+     },
+     "can_undo": false,
+     "undone": true
+    },
+    {
+     "id": 10,
+     "at": "2026-12-02T08:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "item.caption",
+     "target": "launch.mp4",
+     "detail": {
+      "caption": "The launch film"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 9,
+     "at": "2026-12-02T08:20:00Z",
+     "who": "Desk agent",
+     "via": "api",
+     "action": "entry.update",
+     "target": "Built the harbour map",
+     "detail": {
+      "day": "2026-12-01"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 8,
+     "at": "2026-12-02T08:10:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.delete",
+     "target": "A line written by mistake",
+     "detail": {
+      "day": "2026-12-02"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 7,
+     "at": "2026-12-02T08:00:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "entry.update",
+     "target": "Painted the shed",
+     "detail": {
+      "title": "Painted the garden shed"
+     },
+     "can_undo": true,
+     "undone": false
+    }
+   ]
+  }
+ },
+ "mcp": [
+  [
+   "get_day",
+   [
+    "2026-12-01"
+   ],
+   {
+    "day": "2026-12-01",
+    "weekday": "Tuesday",
+    "is_today": false,
+    "headline": "1 APK, 1 data file and 1 commit",
+    "story": "In Mosswicket, Claude Code made app.apk. The commit log includes “Commit 3”.\n\nIn Harbour, Claude Code made server.log.csv.\n\nClaude Code worked in Harbour on “Session b1”.\n\nDesk agent logged “Built the harbour map”.",
+    "highlights": [
+     "app.apk",
+     "server.log.csv"
+    ],
+    "model": "template",
+    "generated_at": null,
+    "stale": true,
+    "stats": {
+     "artefacts": 2,
+     "bytes": 75000,
+     "by_kind": {
+      "app": 1,
+      "data": 1
+     },
+     "by_subkind": {
+      "app.apk": 1,
+      "data.csv": 1
+     },
+     "by_made_by": {
+      "claude": 2
+     },
+     "commits": 1,
+     "commits_by": {
+      "claude": 1
+     },
+     "lines_added": 30,
+     "lines_removed": 3,
+     "files_touched": 1,
+     "sessions": 2,
+     "sessions_by": {
+      "claude": 1,
+      "codex": 1
+     },
+     "projects": 2
+    },
+    "previous": {
+     "day": "2026-11-30",
+     "stats": {
+      "artefacts": 1,
+      "bytes": 9000,
+      "by_kind": {
+       "video": 1
+      },
+      "by_subkind": {
+       "video.mp4": 1
+      },
+      "by_made_by": {
+       "codex": 1
+      },
+      "commits": 1,
+      "commits_by": {
+       "you": 1
+      },
+      "lines_added": 20,
+      "lines_removed": 2,
+      "files_touched": 1,
+      "sessions": 1,
+      "sessions_by": {
+       "claude": 1
+      },
+      "projects": 1
+     }
+    },
+    "average7": {
+     "artefacts": 0.14,
+     "bytes": 1285.71,
+     "commits": 0.29,
+     "lines_added": 4.29,
+     "lines_removed": 0.43,
+     "files_touched": 0.14,
+     "sessions": 0.14,
+     "projects": 0.29
+    },
+    "hourly": {
+     "claude": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "projects": [
+     {
+      "id": 1,
+      "name": "Mosswicket",
+      "summary": "",
+      "commits": 1,
+      "lines_added": 30,
+      "lines_removed": 3,
+      "files_touched": 1,
+      "artefacts": 1,
+      "devices": [
+       "Studio"
+      ],
+      "commit_subjects": [
+       "Commit 3"
+      ],
+      "thumbs": []
+     },
+     {
+      "id": 3,
+      "name": "Harbour",
+      "summary": "",
+      "commits": 0,
+      "lines_added": 0,
+      "lines_removed": 0,
+      "files_touched": 0,
+      "artefacts": 1,
+      "devices": [
+       "Home Server"
+      ],
+      "commit_subjects": [],
+      "thumbs": []
+     }
+    ],
+    "artefacts": [
+     {
+      "id": 6,
+      "device_id": 2,
+      "device": "Home Server",
+      "path": "~/Desktop/Harbour/server.log.csv",
+      "name": "server.log.csv",
+      "project": "Harbour",
+      "kind": "data",
+      "subkind": "csv",
+      "size": 5000,
+      "mtime": "2026-12-01T05:40:00Z",
+      "made_at": "2026-12-01T05:40:00Z",
+      "day": "2026-12-01",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "test",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 4,
+      "last_scan_id": 4,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     },
+     {
+      "id": 4,
+      "device_id": 1,
+      "device": "Studio",
+      "path": "~/Desktop/Mosswicket/app.apk",
+      "name": "app.apk",
+      "project": "Mosswicket",
+      "kind": "app",
+      "subkind": "apk",
+      "size": 70000,
+      "mtime": "2026-12-01T04:40:00Z",
+      "made_at": "2026-12-01T04:40:00Z",
+      "day": "2026-12-01",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "test",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 3,
+      "last_scan_id": 3,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     }
+    ],
+    "artefacts_total": 2,
+    "sessions": [
+     {
+      "id": 3,
+      "device_id": 2,
+      "device": "Home Server",
+      "agent": "claude",
+      "session_key": "b1",
+      "cwd": "~/Desktop/Harbour",
+      "project": "Harbour",
+      "started_at": "2026-12-01T05:40:00Z",
+      "ended_at": "2026-12-01T06:10:00Z",
+      "day": "2026-12-01",
+      "title": "Session b1",
+      "prompts": 4,
+      "files_written": [],
+      "tokens": 1000
+     },
+     {
+      "id": 2,
+      "device_id": 1,
+      "device": "Studio",
+      "agent": "codex",
+      "session_key": "a2",
+      "cwd": "~/Desktop/Mosswicket",
+      "project": "Mosswicket",
+      "started_at": "2026-12-01T04:40:00Z",
+      "ended_at": "2026-12-01T05:10:00Z",
+      "day": "2026-12-01",
+      "title": "Session a2",
+      "prompts": 4,
+      "files_written": [],
+      "tokens": 1000
+     }
+    ],
+    "entries": [
+     {
+      "id": 2,
+      "day": "2026-12-01",
+      "at": "2026-12-02T07:40:00Z",
+      "title": "Built the harbour map",
+      "details": "",
+      "project": null,
+      "paths": [
+       "~/Harbour/map.svg"
+      ],
+      "by": "Desk agent"
+     }
+    ]
+   }
+  ],
+  [
+   "calendar",
+   [
+    "2026-11-01",
+    "2026-12-02"
+   ],
+   {
+    "from": "2026-11-01",
+    "to": "2026-12-02",
+    "days": [
+     {
+      "day": "2026-11-28",
+      "score": 1.0,
+      "level": 2,
+      "artefacts": 0,
+      "commits": 1,
+      "sessions": 0
+     },
+     {
+      "day": "2026-11-30",
+      "score": 8.0,
+      "level": 4,
+      "artefacts": 1,
+      "commits": 1,
+      "sessions": 1
+     },
+     {
+      "day": "2026-12-01",
+      "score": 11.0,
+      "level": 5,
+      "artefacts": 2,
+      "commits": 1,
+      "sessions": 2
+     },
+     {
+      "day": "2026-12-02",
+      "score": 2.0,
+      "level": 3,
+      "artefacts": 1,
+      "commits": 0,
+      "sessions": 0
+     }
+    ],
+    "streak": {
+     "current": 3,
+     "best": 3,
+     "last_active_day": "2026-12-02"
+    },
+    "weeks": [
+     {
+      "start": "2026-09-14",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-09-21",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-09-28",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-10-05",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-10-12",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-10-19",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-10-26",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-11-02",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-11-09",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-11-16",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-11-23",
+      "total": 0,
+      "by_kind": {}
+     },
+     {
+      "start": "2026-11-30",
+      "total": 4,
+      "by_kind": {
+       "video": 1,
+       "app": 1,
+       "data": 1,
+       "image": 1
+      }
+     }
+    ],
+    "totals": {
+     "artefacts": 4,
+     "commits": 3,
+     "sessions": 3,
+     "active_days": 4
+    }
+   }
+  ],
+  [
+   "since_last_scan",
+   [
+    ""
+   ],
+   {
+    "totals": {
+     "added": 1,
+     "changed": 1,
+     "removed": 1
+    },
+    "previous_totals": {
+     "added": 4,
+     "changed": 0,
+     "removed": 0
+    },
+    "devices": [
+     {
+      "device_id": 1,
+      "device": "Studio",
+      "scan": {
+       "id": 5,
+       "device_id": 1,
+       "device": "Studio",
+       "trigger": "cli",
+       "started_at": "2026-12-02T07:00:00Z",
+       "finished_at": "2026-12-02T07:20:00Z",
+       "status": "done",
+       "counts": {
+        "seen": 0,
+        "added": 0,
+        "changed": 1,
+        "removed": 1,
+        "bytes_added": 0,
+        "commits": 0,
+        "sessions": 0
+       },
+       "error": null,
+       "baseline": false
+      },
+      "totals": {
+       "added": 0,
+       "changed": 1,
+       "removed": 1
+      },
+      "previous_totals": {
+       "added": 4,
+       "changed": 0,
+       "removed": 0
+      },
+      "projects": [
+       {
+        "project": "Mosswicket",
+        "added": [],
+        "changed": [
+         {
+          "id": 2,
+          "device_id": 1,
+          "device": "Studio",
+          "path": "~/Desktop/Mosswicket/banner.png",
+          "name": "banner.png",
+          "project": "Mosswicket",
+          "kind": "image",
+          "subkind": "banner",
+          "size": 5100,
+          "mtime": "2026-12-02T06:50:00Z",
+          "made_at": "2026-12-02T06:50:00Z",
+          "day": "2026-12-02",
+          "meta": {},
+          "has_thumb": false,
+          "has_strip": false,
+          "thumb_url": null,
+          "strip_url": null,
+          "made_by": "claude",
+          "made_by_evidence": "test",
+          "caption": null,
+          "copies": 0,
+          "first_scan_id": 3,
+          "last_scan_id": 5,
+          "removed": false,
+          "hidden": false,
+          "baseline": false
+         }
+        ],
+        "removed": []
+       },
+       {
+        "project": "Tidebook",
+        "added": [],
+        "changed": [],
+        "removed": [
+         {
+          "id": 5,
+          "device_id": 1,
+          "device": "Studio",
+          "path": "~/Desktop/Tidebook/notes.pdf",
+          "name": "notes.pdf",
+          "project": "Tidebook",
+          "kind": "document",
+          "subkind": "pdf",
+          "size": 5000,
+          "mtime": "2026-11-29T04:40:00Z",
+          "made_at": "2026-11-29T04:40:00Z",
+          "day": "2026-11-29",
+          "meta": {},
+          "has_thumb": false,
+          "has_strip": false,
+          "thumb_url": null,
+          "strip_url": null,
+          "made_by": "you",
+          "made_by_evidence": "test",
+          "caption": null,
+          "copies": 0,
+          "first_scan_id": 3,
+          "last_scan_id": 5,
+          "removed": true,
+          "hidden": false,
+          "baseline": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "device_id": 2,
+      "device": "Home Server",
+      "scan": {
+       "id": 4,
+       "device_id": 2,
+       "device": "Home Server",
+       "trigger": "button",
+       "started_at": "2026-12-01T06:30:00Z",
+       "finished_at": "2026-12-01T06:50:00Z",
+       "status": "done",
+       "counts": {
+        "seen": 0,
+        "added": 1,
+        "changed": 0,
+        "removed": 0,
+        "bytes_added": 5000,
+        "commits": 0,
+        "sessions": 1
+       },
+       "error": null,
+       "baseline": false
+      },
+      "totals": {
+       "added": 1,
+       "changed": 0,
+       "removed": 0
+      },
+      "previous_totals": {
+       "added": 0,
+       "changed": 0,
+       "removed": 0
+      },
+      "projects": [
+       {
+        "project": "Harbour",
+        "added": [
+         {
+          "id": 6,
+          "device_id": 2,
+          "device": "Home Server",
+          "path": "~/Desktop/Harbour/server.log.csv",
+          "name": "server.log.csv",
+          "project": "Harbour",
+          "kind": "data",
+          "subkind": "csv",
+          "size": 5000,
+          "mtime": "2026-12-01T05:40:00Z",
+          "made_at": "2026-12-01T05:40:00Z",
+          "day": "2026-12-01",
+          "meta": {},
+          "has_thumb": false,
+          "has_strip": false,
+          "thumb_url": null,
+          "strip_url": null,
+          "made_by": "claude",
+          "made_by_evidence": "test",
+          "caption": null,
+          "copies": 0,
+          "first_scan_id": 4,
+          "last_scan_id": 4,
+          "removed": false,
+          "hidden": false,
+          "baseline": false
+         }
+        ],
+        "changed": [],
+        "removed": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "list_artifacts",
+   [
+    "",
+    "",
+    "",
+    "2026-11-28",
+    "2026-12-02",
+    "",
+    "",
+    "",
+    30
+   ],
+   {
+    "items": [
+     {
+      "id": 2,
+      "device_id": 1,
+      "device": "Studio",
+      "path": "~/Desktop/Mosswicket/banner.png",
+      "name": "banner.png",
+      "project": "Mosswicket",
+      "kind": "image",
+      "subkind": "banner",
+      "size": 5100,
+      "mtime": "2026-12-02T06:50:00Z",
+      "made_at": "2026-12-02T06:50:00Z",
+      "day": "2026-12-02",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "test",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 3,
+      "last_scan_id": 5,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     },
+     {
+      "id": 6,
+      "device_id": 2,
+      "device": "Home Server",
+      "path": "~/Desktop/Harbour/server.log.csv",
+      "name": "server.log.csv",
+      "project": "Harbour",
+      "kind": "data",
+      "subkind": "csv",
+      "size": 5000,
+      "mtime": "2026-12-01T05:40:00Z",
+      "made_at": "2026-12-01T05:40:00Z",
+      "day": "2026-12-01",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "test",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 4,
+      "last_scan_id": 4,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     },
+     {
+      "id": 4,
+      "device_id": 1,
+      "device": "Studio",
+      "path": "~/Desktop/Mosswicket/app.apk",
+      "name": "app.apk",
+      "project": "Mosswicket",
+      "kind": "app",
+      "subkind": "apk",
+      "size": 70000,
+      "mtime": "2026-12-01T04:40:00Z",
+      "made_at": "2026-12-01T04:40:00Z",
+      "day": "2026-12-01",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "test",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 3,
+      "last_scan_id": 3,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     },
+     {
+      "id": 3,
+      "device_id": 1,
+      "device": "Studio",
+      "path": "~/Desktop/Mosswicket/launch.mp4",
+      "name": "launch.mp4",
+      "project": "Mosswicket",
+      "kind": "video",
+      "subkind": "mp4",
+      "size": 9000,
+      "mtime": "2026-11-30T04:40:00Z",
+      "made_at": "2026-11-30T04:40:00Z",
+      "day": "2026-11-30",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "codex",
+      "made_by_evidence": "test",
+      "caption": "The launch film",
+      "copies": 0,
+      "first_scan_id": 3,
+      "last_scan_id": 3,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     }
+    ],
+    "next_cursor": null,
+    "total": 4
+   }
+  ],
+  [
+   "list_artifacts",
+   [
+    "video"
+   ],
+   {
+    "items": [
+     {
+      "id": 3,
+      "device_id": 1,
+      "device": "Studio",
+      "path": "~/Desktop/Mosswicket/launch.mp4",
+      "name": "launch.mp4",
+      "project": "Mosswicket",
+      "kind": "video",
+      "subkind": "mp4",
+      "size": 9000,
+      "mtime": "2026-11-30T04:40:00Z",
+      "made_at": "2026-11-30T04:40:00Z",
+      "day": "2026-11-30",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "codex",
+      "made_by_evidence": "test",
+      "caption": "The launch film",
+      "copies": 0,
+      "first_scan_id": 3,
+      "last_scan_id": 3,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     }
+    ],
+    "next_cursor": null,
+    "total": 1
+   }
+  ],
+  [
+   "get_artifact",
+   [
+    3
+   ],
+   {
+    "item": {
+     "id": 3,
+     "device_id": 1,
+     "device": "Studio",
+     "path": "~/Desktop/Mosswicket/launch.mp4",
+     "name": "launch.mp4",
+     "project": "Mosswicket",
+     "kind": "video",
+     "subkind": "mp4",
+     "size": 9000,
+     "mtime": "2026-11-30T04:40:00Z",
+     "made_at": "2026-11-30T04:40:00Z",
+     "day": "2026-11-30",
+     "meta": {},
+     "has_thumb": false,
+     "has_strip": false,
+     "thumb_url": null,
+     "strip_url": null,
+     "made_by": "codex",
+     "made_by_evidence": "test",
+     "caption": "The launch film",
+     "copies": 0,
+     "first_scan_id": 3,
+     "last_scan_id": 3,
+     "removed": false,
+     "hidden": false,
+     "baseline": false,
+     "session": null,
+     "first_seen": "2026-12-01T05:50:00Z",
+     "last_seen": "2026-12-01T06:10:00Z",
+     "copy_paths": []
+    }
+   }
+  ],
+  [
+   "list_projects",
+   [],
+   {
+    "projects": [
+     {
+      "id": 1,
+      "name": "Mosswicket",
+      "devices": [
+       "Studio"
+      ],
+      "device_ids": [
+       1
+      ],
+      "is_git": true,
+      "branch": "main",
+      "paths": [
+       "~/Desktop/Mosswicket"
+      ],
+      "first_seen": "2026-12-01T05:00:00Z",
+      "last_active": "2026-12-02T06:50:00Z",
+      "totals": {
+       "artefacts": 4,
+       "commits": 3,
+       "sessions": 2,
+       "lines_added": 60,
+       "lines_removed": 6,
+       "files_touched": 2
+      },
+      "sparkline": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       2,
+       2,
+       1
+      ],
+      "uncommitted": null
+     },
+     {
+      "id": 3,
+      "name": "Harbour",
+      "devices": [
+       "Home Server"
+      ],
+      "device_ids": [
+       2
+      ],
+      "is_git": false,
+      "branch": null,
+      "paths": [
+       "~/Harbour"
+      ],
+      "first_seen": "2026-12-01T06:40:00Z",
+      "last_active": "2026-12-01T06:10:00Z",
+      "totals": {
+       "artefacts": 1,
+       "commits": 0,
+       "sessions": 1,
+       "lines_added": 0,
+       "lines_removed": 0,
+       "files_touched": 0
+      },
+      "sparkline": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "uncommitted": null
+     },
+     {
+      "id": 2,
+      "name": "Tidebook",
+      "devices": [
+       "Studio"
+      ],
+      "device_ids": [
+       1
+      ],
+      "is_git": false,
+      "branch": null,
+      "paths": [
+       "~/Desktop/Tidebook"
+      ],
+      "first_seen": "2026-12-01T06:00:00Z",
+      "last_active": "2026-11-29T04:40:00Z",
+      "totals": {
+       "artefacts": 0,
+       "commits": 0,
+       "sessions": 0,
+       "lines_added": 0,
+       "lines_removed": 0,
+       "files_touched": 0
+      },
+      "sparkline": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "uncommitted": null
+     }
+    ]
+   }
+  ],
+  [
+   "get_project",
+   [
+    "Mosswicket",
+    3650
+   ],
+   {
+    "project": {
+     "id": 1,
+     "name": "Mosswicket",
+     "devices": [
+      "Studio"
+     ],
+     "device_ids": [
+      1
+     ],
+     "is_git": true,
+     "branch": "main",
+     "paths": [
+      "~/Desktop/Mosswicket"
+     ],
+     "first_seen": "2026-12-01T05:00:00Z",
+     "last_active": "2026-12-02T06:50:00Z",
+     "totals": {
+      "artefacts": 4,
+      "commits": 3,
+      "sessions": 2,
+      "lines_added": 60,
+      "lines_removed": 6,
+      "files_touched": 2
+     },
+     "sparkline": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      2,
+      1
+     ],
+     "uncommitted": null
+    },
+    "days": [
+     {
+      "day": "2026-12-02",
+      "summary": "",
+      "commits": 0,
+      "lines_added": 0,
+      "lines_removed": 0,
+      "files_touched": 0,
+      "artefacts": 1
+     },
+     {
+      "day": "2026-12-01",
+      "summary": "",
+      "commits": 1,
+      "lines_added": 30,
+      "lines_removed": 3,
+      "files_touched": 1,
+      "artefacts": 1
+     },
+     {
+      "day": "2026-11-30",
+      "summary": "",
+      "commits": 1,
+      "lines_added": 20,
+      "lines_removed": 2,
+      "files_touched": 1,
+      "artefacts": 1
+     },
+     {
+      "day": "2026-11-28",
+      "summary": "",
+      "commits": 1,
+      "lines_added": 10,
+      "lines_removed": 1,
+      "files_touched": 0,
+      "artefacts": 0
+     }
+    ],
+    "commits": [
+     {
+      "sha": "0000000000000000000000000000000000000003",
+      "device_id": 1,
+      "project": "Mosswicket",
+      "at": "2026-12-01T04:40:00Z",
+      "day": "2026-12-01",
+      "subject": "Commit 3",
+      "body": "",
+      "author_kind": "claude",
+      "files": 2,
+      "insertions": 30,
+      "deletions": 3
+     },
+     {
+      "sha": "0000000000000000000000000000000000000002",
+      "device_id": 1,
+      "project": "Mosswicket",
+      "at": "2026-11-30T04:40:00Z",
+      "day": "2026-11-30",
+      "subject": "Commit 2",
+      "body": "",
+      "author_kind": "you",
+      "files": 2,
+      "insertions": 20,
+      "deletions": 2
+     },
+     {
+      "sha": "0000000000000000000000000000000000000001",
+      "device_id": 1,
+      "project": "Mosswicket",
+      "at": "2026-11-28T04:40:00Z",
+      "day": "2026-11-28",
+      "subject": "Commit 1",
+      "body": "",
+      "author_kind": "claude",
+      "files": 2,
+      "insertions": 10,
+      "deletions": 1
+     }
+    ],
+    "artefacts": [
+     {
+      "id": 2,
+      "device_id": 1,
+      "device": "Studio",
+      "path": "~/Desktop/Mosswicket/banner.png",
+      "name": "banner.png",
+      "project": "Mosswicket",
+      "kind": "image",
+      "subkind": "banner",
+      "size": 5100,
+      "mtime": "2026-12-02T06:50:00Z",
+      "made_at": "2026-12-02T06:50:00Z",
+      "day": "2026-12-02",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "test",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 3,
+      "last_scan_id": 5,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     },
+     {
+      "id": 4,
+      "device_id": 1,
+      "device": "Studio",
+      "path": "~/Desktop/Mosswicket/app.apk",
+      "name": "app.apk",
+      "project": "Mosswicket",
+      "kind": "app",
+      "subkind": "apk",
+      "size": 70000,
+      "mtime": "2026-12-01T04:40:00Z",
+      "made_at": "2026-12-01T04:40:00Z",
+      "day": "2026-12-01",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "test",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 3,
+      "last_scan_id": 3,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     },
+     {
+      "id": 3,
+      "device_id": 1,
+      "device": "Studio",
+      "path": "~/Desktop/Mosswicket/launch.mp4",
+      "name": "launch.mp4",
+      "project": "Mosswicket",
+      "kind": "video",
+      "subkind": "mp4",
+      "size": 9000,
+      "mtime": "2026-11-30T04:40:00Z",
+      "made_at": "2026-11-30T04:40:00Z",
+      "day": "2026-11-30",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "codex",
+      "made_by_evidence": "test",
+      "caption": "The launch film",
+      "copies": 0,
+      "first_scan_id": 3,
+      "last_scan_id": 3,
+      "removed": false,
+      "hidden": false,
+      "baseline": false
+     },
+     {
+      "id": 1,
+      "device_id": 1,
+      "device": "Studio",
+      "path": "~/Desktop/Mosswicket/old.png",
+      "name": "old.png",
+      "project": "Mosswicket",
+      "kind": "image",
+      "subkind": "banner",
+      "size": 5000,
+      "mtime": "2026-10-22T04:40:00Z",
+      "made_at": "2026-10-22T04:40:00Z",
+      "day": "2026-10-22",
+      "meta": {},
+      "has_thumb": false,
+      "has_strip": false,
+      "thumb_url": null,
+      "strip_url": null,
+      "made_by": "claude",
+      "made_by_evidence": "test",
+      "caption": null,
+      "copies": 0,
+      "first_scan_id": 1,
+      "last_scan_id": 1,
+      "removed": false,
+      "hidden": false,
+      "baseline": true
+     }
+    ],
+    "sessions": [
+     {
+      "id": 2,
+      "device_id": 1,
+      "device": "Studio",
+      "agent": "codex",
+      "session_key": "a2",
+      "cwd": "~/Desktop/Mosswicket",
+      "project": "Mosswicket",
+      "started_at": "2026-12-01T04:40:00Z",
+      "ended_at": "2026-12-01T05:10:00Z",
+      "day": "2026-12-01",
+      "title": "Session a2",
+      "prompts": 4,
+      "files_written": [],
+      "tokens": 1000
+     },
+     {
+      "id": 1,
+      "device_id": 1,
+      "device": "Studio",
+      "agent": "claude",
+      "session_key": "a1",
+      "cwd": "~/Desktop/Mosswicket",
+      "project": "Mosswicket",
+      "started_at": "2026-11-30T04:40:00Z",
+      "ended_at": "2026-11-30T05:10:00Z",
+      "day": "2026-11-30",
+      "title": "Session a1",
+      "prompts": 4,
+      "files_written": [],
+      "tokens": 1000
+     }
+    ]
+   }
+  ],
+  [
+   "agent_sessions",
+   [
+    "2026-12-01"
+   ],
+   {
+    "sessions": [
+     {
+      "id": 3,
+      "device_id": 2,
+      "device": "Home Server",
+      "agent": "claude",
+      "session_key": "b1",
+      "cwd": "~/Desktop/Harbour",
+      "project": "Harbour",
+      "started_at": "2026-12-01T05:40:00Z",
+      "ended_at": "2026-12-01T06:10:00Z",
+      "day": "2026-12-01",
+      "title": "Session b1",
+      "prompts": 4,
+      "files_written": [],
+      "tokens": 1000
+     },
+     {
+      "id": 2,
+      "device_id": 1,
+      "device": "Studio",
+      "agent": "codex",
+      "session_key": "a2",
+      "cwd": "~/Desktop/Mosswicket",
+      "project": "Mosswicket",
+      "started_at": "2026-12-01T04:40:00Z",
+      "ended_at": "2026-12-01T05:10:00Z",
+      "day": "2026-12-01",
+      "title": "Session a2",
+      "prompts": 4,
+      "files_written": [],
+      "tokens": 1000
+     }
+    ]
+   }
+  ],
+  [
+   "digest",
+   [
+    "2026-11-28",
+    "2026-12-02"
+   ],
+   {
+    "schema": "daytrail.digest/1",
+    "app": "daytrail",
+    "version": "0.1.0",
+    "generated_at": "2026-12-02T13:40:00Z",
+    "server": "http://my-server",
+    "tz": "UTC",
+    "from": "2026-11-28",
+    "to": "2026-12-02",
+    "about": "Daytrail's digest: what was made on each day on the owner's computers, written for content tools. Stories are generated only from the facts in the same day.",
+    "fields": {
+     "days[].story": "short markdown story of the day",
+     "days[].highlights": "one-line highlights",
+     "days[].stats.by_kind": "artefact counts per kind (video, image, app, document, …)",
+     "days[].stats.by_subkind": "artefact counts per kind.subkind (image.banner, app.apk, …)",
+     "days[].stats.by_made_by": "artefact counts per maker (you, claude, codex, gemini, agy, opencode, unknown)",
+     "days[].notable[]": "the artefacts worth posting about; thumb_url is an absolute, signed link that needs no login",
+     "days[].notable[].version": "app version, when known",
+     "days[].notable[].duration": "video length in seconds, when known"
+    },
+    "days": [
+     {
+      "day": "2026-11-28",
+      "headline": "1 commit",
+      "story": "The Mosswicket commit log includes “Commit 1”.",
+      "highlights": [],
+      "model": "template",
+      "stats": {
+       "artefacts": 0,
+       "bytes": 0,
+       "by_kind": {},
+       "by_subkind": {},
+       "by_made_by": {},
+       "commits": 1,
+       "lines_added": 10,
+       "lines_removed": 1,
+       "sessions": 0,
+       "projects": 1
+      },
+      "projects": [
+       {
+        "name": "Mosswicket",
+        "summary": "",
+        "commits": 1,
+        "artefacts": 0,
+        "lines_added": 10,
+        "lines_removed": 1
+       }
+      ],
+      "notable": [],
+      "commits": [
+       {
+        "project": "Mosswicket",
+        "subject": "Commit 1",
+        "author_kind": "claude"
+       }
+      ],
+      "sessions": [],
+      "entries": []
+     },
+     {
+      "day": "2026-11-30",
+      "headline": "1 video and 1 commit",
+      "story": "In Mosswicket, Codex made launch.mp4. The commit log includes “Commit 2”.\n\nClaude Code worked in Mosswicket on “Session a1”.",
+      "highlights": [
+       "launch.mp4"
+      ],
+      "model": "template",
+      "stats": {
+       "artefacts": 1,
+       "bytes": 9000,
+       "by_kind": {
+        "video": 1
+       },
+       "by_subkind": {
+        "video.mp4": 1
+       },
+       "by_made_by": {
+        "codex": 1
+       },
+       "commits": 1,
+       "lines_added": 20,
+       "lines_removed": 2,
+       "sessions": 1,
+       "projects": 1
+      },
+      "projects": [
+       {
+        "name": "Mosswicket",
+        "summary": "",
+        "commits": 1,
+        "artefacts": 1,
+        "lines_added": 20,
+        "lines_removed": 2
+       }
+      ],
+      "notable": [
+       {
+        "id": 3,
+        "name": "launch.mp4",
+        "kind": "video",
+        "subkind": "mp4",
+        "project": "Mosswicket",
+        "made_by": "codex",
+        "meta": {},
+        "thumb_url": null,
+        "caption": "The launch film",
+        "version": null,
+        "duration": null,
+        "size": 9000
+       }
+      ],
+      "commits": [
+       {
+        "project": "Mosswicket",
+        "subject": "Commit 2",
+        "author_kind": "you"
+       }
+      ],
+      "sessions": [
+       {
+        "agent": "claude",
+        "project": "Mosswicket",
+        "title": "Session a1"
+       }
+      ],
+      "entries": []
+     },
+     {
+      "day": "2026-12-01",
+      "headline": "1 APK, 1 data file and 1 commit",
+      "story": "In Mosswicket, Claude Code made app.apk. The commit log includes “Commit 3”.\n\nIn Harbour, Claude Code made server.log.csv.\n\nClaude Code worked in Harbour on “Session b1”.\n\nDesk agent logged “Built the harbour map”.",
+      "highlights": [
+       "app.apk",
+       "server.log.csv"
+      ],
+      "model": "template",
+      "stats": {
+       "artefacts": 2,
+       "bytes": 75000,
+       "by_kind": {
+        "app": 1,
+        "data": 1
+       },
+       "by_subkind": {
+        "app.apk": 1,
+        "data.csv": 1
+       },
+       "by_made_by": {
+        "claude": 2
+       },
+       "commits": 1,
+       "lines_added": 30,
+       "lines_removed": 3,
+       "sessions": 2,
+       "projects": 2
+      },
+      "projects": [
+       {
+        "name": "Mosswicket",
+        "summary": "",
+        "commits": 1,
+        "artefacts": 1,
+        "lines_added": 30,
+        "lines_removed": 3
+       },
+       {
+        "name": "Harbour",
+        "summary": "",
+        "commits": 0,
+        "artefacts": 1,
+        "lines_added": 0,
+        "lines_removed": 0
+       }
+      ],
+      "notable": [
+       {
+        "id": 4,
+        "name": "app.apk",
+        "kind": "app",
+        "subkind": "apk",
+        "project": "Mosswicket",
+        "made_by": "claude",
+        "meta": {},
+        "thumb_url": null,
+        "caption": null,
+        "version": null,
+        "duration": null,
+        "size": 70000
+       },
+       {
+        "id": 6,
+        "name": "server.log.csv",
+        "kind": "data",
+        "subkind": "csv",
+        "project": "Harbour",
+        "made_by": "claude",
+        "meta": {},
+        "thumb_url": null,
+        "caption": null,
+        "version": null,
+        "duration": null,
+        "size": 5000
+       }
+      ],
+      "commits": [
+       {
+        "project": "Mosswicket",
+        "subject": "Commit 3",
+        "author_kind": "claude"
+       }
+      ],
+      "sessions": [
+       {
+        "agent": "claude",
+        "project": "Harbour",
+        "title": "Session b1"
+       },
+       {
+        "agent": "codex",
+        "project": "Mosswicket",
+        "title": "Session a2"
+       }
+      ],
+      "entries": [
+       {
+        "title": "Built the harbour map",
+        "details": "",
+        "project": null,
+        "by": "Desk agent"
+       }
+      ]
+     },
+     {
+      "day": "2026-12-02",
+      "headline": "1 banner",
+      "story": "In Mosswicket, Claude Code made banner.png.\n\nYou logged “Gone and back”.\n\nYou logged “Painted the garden shed”.",
+      "highlights": [
+       "banner.png"
+      ],
+      "model": "template",
+      "stats": {
+       "artefacts": 1,
+       "bytes": 5100,
+       "by_kind": {
+        "image": 1
+       },
+       "by_subkind": {
+        "image.banner": 1
+       },
+       "by_made_by": {
+        "claude": 1
+       },
+       "commits": 0,
+       "lines_added": 0,
+       "lines_removed": 0,
+       "sessions": 0,
+       "projects": 1
+      },
+      "projects": [
+       {
+        "name": "Mosswicket",
+        "summary": "",
+        "commits": 0,
+        "artefacts": 1,
+        "lines_added": 0,
+        "lines_removed": 0
+       }
+      ],
+      "notable": [
+       {
+        "id": 2,
+        "name": "banner.png",
+        "kind": "image",
+        "subkind": "banner",
+        "project": "Mosswicket",
+        "made_by": "claude",
+        "meta": {},
+        "thumb_url": null,
+        "caption": null,
+        "version": null,
+        "duration": null,
+        "size": 5100
+       }
+      ],
+      "commits": [],
+      "sessions": [],
+      "entries": [
+       {
+        "title": "Gone and back",
+        "details": "",
+        "project": null,
+        "by": "you"
+       },
+       {
+        "title": "Painted the garden shed",
+        "details": "Three coats.",
+        "project": "Mosswicket",
+        "by": "you"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ ],
+ "tools": {
+  "full": {
+   "today": [],
+   "get_day": [
+    "day"
+   ],
+   "calendar": [
+    "from",
+    "to"
+   ],
+   "since_last_scan": [
+    "device"
+   ],
+   "list_artifacts": [
+    "day",
+    "from",
+    "kind",
+    "limit",
+    "made_by",
+    "project",
+    "q",
+    "subkind",
+    "to"
+   ],
+   "get_artifact": [
+    "id"
+   ],
+   "list_projects": [],
+   "get_project": [
+    "days",
+    "name"
+   ],
+   "agent_sessions": [
+    "day"
+   ],
+   "scan_status": [],
+   "digest": [
+    "from",
+    "to"
+   ],
+   "request_scan": [
+    "device"
+   ],
+   "log_work": [
+    "agent",
+    "details",
+    "paths",
+    "project",
+    "title"
+   ]
+  },
+  "read": {
+   "today": [],
+   "get_day": [
+    "day"
+   ],
+   "calendar": [
+    "from",
+    "to"
+   ],
+   "since_last_scan": [
+    "device"
+   ],
+   "list_artifacts": [
+    "day",
+    "from",
+    "kind",
+    "limit",
+    "made_by",
+    "project",
+    "q",
+    "subkind",
+    "to"
+   ],
+   "get_artifact": [
+    "id"
+   ],
+   "list_projects": [],
+   "get_project": [
+    "days",
+    "name"
+   ],
+   "agent_sessions": [
+    "day"
+   ],
+   "scan_status": [],
+   "digest": [
+    "from",
+    "to"
+   ]
+  }
+ },
+ "ids": {
+  "items": {
+   "banner.png": 2,
+   "server.log.csv": 6,
+   "app.apk": 4,
+   "launch.mp4": 3,
+   "notes.pdf": 5,
+   "old.png": 1
+  },
+  "entries": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mac": 1,
+  "box": 2,
+  "spare": 3
+ }
+}
