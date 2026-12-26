@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "daytrail"
-version = "0.1.0"
+version = "0.1.1"
 description = "Daytrail: every day leaves a trail. A self-hosted record of what you and your coding agents made each day."
 readme = "README.md"
 license = { text = "MIT" }

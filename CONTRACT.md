@@ -47,6 +47,16 @@ built from the request's `Host` header, or from `DAYTRAIL_PUBLIC_URL` when set. 
 root-relative (`/api/v1/items/…`). `thumb` is a JPEG ≤ 320 px; `strip` (videos) is a 4-frame JPEG, 640 px wide.
 `404` when the item has none (see `has_thumb`, `has_strip`).
 
+- **Time ranges (0.1.1).** `from`, `to` and `by` work on `/items`, `/entries`, `/sessions`, `/projects`, `/scans`, `/devices` and
+  `/search`; `/calendar`, `/digest` and `/activity` take `from` and `to`. The words and rules are in [docs/CHANGES.md](docs/CHANGES.md), and what
+  can't be read is a `400`. On the lists that took `from` before (`/items`, `/entries`, `/sessions`, `/calendar`, `/digest`) two things stay as
+  they were in 0.1.0:
+  - A day, `today` or `yesterday` in `from` alone means *from that day on*. The other words (`last 7 days`, `last month`) give both ends.
+  - Without `by`, whole days in `/items`, `/entries` and `/sessions` go by the record's `day`, and a time of day by `made_at`, `at` and
+    `started_at`. With `by=created|updated` the range goes by `created_at` or `updated_at`, and `from=yesterday` is yesterday only.
+- **`created_at`, `updated_at` (0.1.1)** are on Item (first seen by a scan; last changed by a scan or a person), Entry, Device, Session
+  (started, ended), Scan (started, finished) and Project (first seen, last active).
+
 ## Objects
 
 ### Item
@@ -202,13 +212,17 @@ Used by `daytrail-scan`. Epoch-seconds timestamps, `~` for home.
              projects:[{project, added:[ItemBrief], changed:[ItemBrief], removed:[ItemBrief]}] }]}
   ```
   `last` = the most recent finished scan of each computer. `ItemBrief` = Item. Up to 200 items per computer; `totals` are exact. `previous_totals` = the scan before.
+- `GET /changes?from=&to=&kinds=&actor=&limit=50&cursor=` (0.1.1) → `{changes:[Change], next_cursor string|null}`: what was done in
+  Daytrail itself, newest first, as in [docs/CHANGES.md](docs/CHANGES.md), plus `can_undo` and `undone`. The same path gives this second answer
+  **only** when at least one of `from`, `to`, `kinds`, `actor`, `limit`, `cursor` is in the request and neither `scan` nor `device` is; `limit=50` is enough.
+  Kinds: `daytrail.entry.created|updated|deleted|restored`, `.item.updated`, `.device.created|updated|deleted`, `.scan.requested`, `.settings.updated`.
 
 ## Items, projects, sessions, entries
 
 - `GET /items?kind=&subkind=&device=&project=&made_by=&day=&from=&to=&q=&removed=hide|only|all&baseline=hide|all&limit=60&cursor=` →
   `{items:[Item], next_cursor string|null, total int}`. Newest `made_at` first. `q` searches name, path, caption. Identical fingerprints on one device appear once (`copies`). Defaults: `removed=hide`, `baseline=all`.
 - `GET /items/{id}` → `{item: ItemDetail}`. `PATCH /items/{id}` (full) `{hidden?, caption?}` → `{item}` (undoable). `GET /items/facets` → `{kinds{kind:n}, subkinds{"kind.sub":n}, made_by{…}, projects [string], devices [{id,name}]}`.
-- `GET /projects?q=` → `{projects:[Project]}` (most recently active first).
+- `GET /projects?q=&from=&to=&by=` → `{projects:[Project]}` (most recently active first).
 - `GET /projects/{id}?days=30` → `{project: Project, days:[{day, summary, commits, lines_added, lines_removed, files_touched, artefacts}] (newest first, active days only), commits:[Commit] (≤ 60, newest first), artefacts:[Item] (≤ 60), sessions:[Session] (≤ 40)}`.
 - `GET /sessions?day=&from=&to=&agent=&project=&device=&limit=100` → `{sessions:[Session]}` newest first.
 - `GET /agents/summary?days=30` → `{days, agents:{agent:{sessions, prompts, files_written, tokens, commits, artefacts}}, by_day:[{day, claude:n, …}]}`.
@@ -234,7 +248,7 @@ Days without any activity are omitted. Order: oldest first.
 ## Settings, activity
 
 - `GET /settings` → `{ai_enabled bool, model, vision_model, ollama, ollama_ready bool|null, vision_ready? bool|null, tz, public_url, registration, version}`; `PATCH /settings` (full) `{ai_enabled?, model?, vision_model?}` (returns the same object). `tz` is display-only.
-- `GET /activity?limit=60&before=` → `{activity:[{id, at, who, via ("web|api|mcp|cli|daytrail"), action, target, detail{}, can_undo, undone}]}`.
+- `GET /activity?limit=60&before=&from=&to=` → `{activity:[{id, at, who, via ("web|api|mcp|cli|daytrail"), action, target, detail{}, can_undo, undone}]}`. `/changes?from=` gives the same lines with a time range, kinds and titles.
 - `POST /activity/{id}/undo` (full) → `{ok, undid, target}`.
 - Logged actions: `entry.add|update|delete`, `device.update`, `item.hide|caption`, `scan.request`, `undo`.
 
@@ -248,12 +262,13 @@ Days without any activity are omitted. Order: oldest first.
 | `today` | – | the `GET /days/today` payload without `artefacts` thumbnails (artefact list trimmed to 40) |
 | `get_day` | `day` | same for any day (`today`/`yesterday`/date) |
 | `calendar` | `from?, to?` | `GET /calendar` |
+| `changes` | `from?, to?, kinds?, actor?, limit?, cursor?` | `GET /changes?from=…`: edits in Daytrail itself |
 | `since_last_scan` | `device?` (name or id) | `GET /changes?scan=last` |
-| `list_artifacts` | `kind?, subkind?, day?, from?, to?, project?, made_by?, q?, limit?` | `{items:[Item], next_cursor}` |
+| `list_artifacts` | `kind?, subkind?, day?, from?, to?, project?, made_by?, q?, limit?, by?` | `{items:[Item], next_cursor}` |
 | `get_artifact` | `id` | `{item: ItemDetail}` |
-| `list_projects` | – | `{projects:[Project]}` |
+| `list_projects` | `from?, to?, by?` | `{projects:[Project]}` |
 | `get_project` | `name, days?` | the project detail by name |
-| `agent_sessions` | `day` | `{sessions:[Session]}` |
+| `agent_sessions` | `day?, from?, to?, by?` | `{sessions:[Session]}` |
 | `request_scan` | `device?` (name or id; omit = all) | `{requested:[…]}` (full) |
 | `scan_status` | – | `GET /scan/status` |
 | `log_work` | `title, details?, project?, paths?, agent?` | `{entry}` — shows on the day, `by = agent` or the key's name (full) |

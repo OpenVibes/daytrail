@@ -118,7 +118,8 @@ Set in `server/.env` (see `server/.env.example`):
 | `DAYTRAIL_DATA` | `/data` | Database and thumbnails |
 | `DAYTRAIL_PORT` / `DAYTRAIL_BIND` | `8940` / `0.0.0.0` | Where it listens |
 | `DAYTRAIL_REGISTRATION` | `closed` | `open` lets others register after the owner |
-| `DAYTRAIL_TZ` | `UTC` | Which local day a file belongs to, e.g. `Europe/Berlin` |
+| `DAYTRAIL_TZ` | `UTC` | Which local day a file belongs to and what `today` means, e.g. `Europe/Berlin` |
+| `NOTIFY_URL`, `NOTIFY_KEY` | empty | Where alerts about changes go, and the key for it; empty = off |
 | `DAYTRAIL_AI` | `on` | Day stories and project summaries through Ollama |
 | `DAYTRAIL_OLLAMA` | `http://127.0.0.1:11434` | Ollama address |
 | `DAYTRAIL_MODEL` | `qwen2.5:7b` | Model for stories |
@@ -136,9 +137,15 @@ Daytrail speaks MCP (streamable HTTP) at `/mcp` with a `dtk_` key. **Settings â†
 claude mcp add --transport http daytrail http://<server>:8940/mcp --header "Authorization: Bearer dtk_..."
 ```
 
-Tools: `today`, `get_day`, `calendar`, `since_last_scan`, `list_artifacts`, `get_artifact`, `list_projects`, `get_project`, `agent_sessions`, `request_scan`, `scan_status`, `log_work`, `digest`. A read-only key gets only the looking tools. `log_work` lets an agent write what it did onto the day.
+Tools: `today`, `get_day`, `calendar`, `since_last_scan`, `list_artifacts`, `get_artifact`, `list_projects`, `get_project`, `agent_sessions`, `request_scan`, `scan_status`, `log_work`, `digest`, `changes`. A read-only key gets only the looking tools. `log_work` lets an agent write what it did onto the day.
 
 Other tools can read `GET /api/v1/digest?from=&to=` with a read-only key: per day the headline, story, projects, notable artefacts with thumbnail links, commits and sessions. The full API is in [CONTRACT.md](CONTRACT.md).
+
+## What happened, and alerts
+
+Lists and searches take a time range, in the API and over MCP: `from`, `to` (a day, a time, or words such as `last 7 days` and `last month`) and `by=created|updated`. `changes` (`GET /api/v1/changes?from=yesterday`) tells what you and your agents did in Daytrail itself in that range: work-log entries, captions, hidden files, computers, settings. What was made on your computers is on the days themselves and in `since_last_scan`. A computer you removed stays listed there for 30 days. The rules are in [docs/CHANGES.md](docs/CHANGES.md), and [CONTRACT.md](CONTRACT.md) says where Daytrail's older `from` and `/changes` differ.
+
+With `NOTIFY_URL` and `NOTIFY_KEY` set, Daytrail posts an alert for each of those changes to that address (`POST /api/v1/alerts`); without them it sends nothing. None of them needs an agent, all are for information: `daytrail.entry.created`, `.updated`, `.deleted`, `.restored`, `item.updated`, `device.created`, `.updated`, `.deleted` and `settings.updated`. Scans send none.
 
 ## How it works
 
